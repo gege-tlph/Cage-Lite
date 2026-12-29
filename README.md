@@ -1,3 +1,5 @@
+<img src="assets/icon.png" alt="" width="96">
+
 # Cage lite
 
 **在 Windows 上隔离运行 Claude Code 和 Claude Desktop。** Claude Code、Claude Desktop 和浏览器都在一台独立的 Linux 虚拟机里，只共享你打开的文件夹。免费开源，不需要 WSL 或 Docker。

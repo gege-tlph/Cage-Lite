@@ -18,7 +18,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:cl
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 nav a:hover{text-decoration:underline}
 nav .brand{gap:10px;font-size:20px;font-weight:800;margin-right:auto}
-nav .brand img{width:38px}
+nav .brand img{width:44px}
 .lead{font-size:clamp(17px,1.7vw,20px);margin-top:18px;max-width:38em}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-decoration:none}
