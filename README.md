@@ -2,7 +2,9 @@
 
 # Cage lite
 
-**在 Windows 上隔离运行 Claude Code 和 Claude Desktop。** Claude Code、Claude Desktop 和浏览器都在一台独立的 Linux 虚拟机里，只共享你打开的文件夹。免费开源，不需要 WSL 或 Docker。
+**放手交给 Claude。电脑还是你的。**
+
+在 Windows 上隔离运行 Claude Code 和 Claude Desktop：它们和浏览器都住在一台独立的 Linux 虚拟机里，只共享你打开的文件夹。免费开源，不需要 WSL 或 Docker。
 
 **Run Claude Code and Claude Desktop in an isolated virtual machine on Windows.** [English page](https://gege-tlph.github.io/Cage-Lite/en/)
 
@@ -36,6 +38,6 @@
 
 ## 关于这个仓库
 
-这里只放介绍页。源代码、安装包和问题反馈都在 [gege-tlph/Claude-Cage](https://github.com/gege-tlph/Claude-Cage)。
+这里只放介绍页；文案在 `build.mjs` 里，改完运行 `node build.mjs` 生成两个网页。源代码、安装包和问题反馈都在 [gege-tlph/Claude-Cage](https://github.com/gege-tlph/Claude-Cage)。
 
 Cage lite 是 [Claude Cage](https://github.com/Lee-xeo/Claude-Cage) 的独立分支，以 [MIT](LICENSE) 许可发布。它是独立社区项目，与 Anthropic 无隶属关系。

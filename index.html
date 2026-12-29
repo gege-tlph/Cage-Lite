@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- Written by build.mjs: change the text there. -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop</title>
-<meta name="description" content="Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的 Debian 虚拟机里运行，只共享你打开的文件夹。不需要 WSL 或 Docker。">
+<meta name="description" content="Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的虚拟机里运行，只共享你打开的文件夹。显卡加速，联网先检查再放行，不需要 WSL 或 Docker。">
 <link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/">
 <link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/">
 <link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/">
@@ -12,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop">
-<meta property="og:description" content="Claude Code、Claude Desktop 和浏览器都在一台隔离的虚拟机里，只共享你打开的文件夹。">
+<meta property="og:description" content="Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的虚拟机里运行，只共享你打开的文件夹。显卡加速，联网先检查再放行，不需要 WSL 或 Docker。">
 <meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/">
 <meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/workbench-zh.png">
 <link rel="stylesheet" href="assets/style.css">
@@ -23,69 +24,49 @@
 <body>
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="band hero"><div class="in">
-<nav>
-<a class="brand" href="./"><img src="assets/icon.png" alt="" width="44" height="44">Cage lite</a>
-<a href="#install">安装</a><a href="#faq">常见问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a href="en/" lang="en">English</a>
-</nav>
-<h1>在 Windows 上隔离运行 <span class="nb">Claude Code</span> 和 <span class="nb">Claude Desktop</span></h1>
-<p class="lead">Cage lite 把 Claude Code、Claude Desktop 和浏览器放进一台独立的 Linux 虚拟机，只共享你打开的文件夹。免费开源，不需要 WSL 或 Docker。</p>
-<div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">下载 Windows 版</a><a class="btn" href="https://github.com/gege-tlph/Claude-Cage/wiki">看使用教程</a></div>
+<nav><a class="brand" href="./"><img src="assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="#room">隔离</a><a href="#power">性能</a><a href="#install">安装</a><a href="#faq">常见问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a href="en/" lang="en">English</a></nav>
+<p class="kind">Claude Code 和 Claude Desktop 的 Windows 隔离环境</p>
+<h1>放手交给 <span class="nb">Claude。</span><br>电脑还是你的。</h1>
+<p class="lead">Cage lite 让 Claude Code、Claude Desktop 和浏览器住进一台独立的虚拟机。它们在里面大展身手，你的 Windows 清清静静。</p>
+<div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载</a><a class="btn" href="https://github.com/gege-tlph/Claude-Cage/wiki">看使用教程</a></div>
 <p class="note">Windows 10 22H2 或 Windows 11，x64 <span data-size="windows-amd64-setup.exe"></span></p>
-<div class="shot">
-<div class="perch" aria-hidden="true"><svg class="pet" viewBox="116 274 694 335"><g class="hop" fill="#fffdf8"><path d="M190 274h547v700H190z"/><path class="claw" d="M116 441h76v94h-76z"/><path class="claw" d="M735 441h75v94h-75z"/><g class="look"><path class="eyes" fill="#20201f" d="M338 345h51v95h-51zM537 345h51v95h-51z"/></g></g></svg></div>
-<div class="win"><img src="assets/workbench-zh.png" width="1994" height="1263" alt="Cage lite 的工作台：左侧是浏览器、Claude Desktop、账号、插件和项目，右侧是环境里的终端"></div>
-</div>
+<div class="shot"><div class="perch"><svg class="crab pet" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg></div><div class="win"><img src="assets/workbench-zh.png" width="1994" height="1263" alt="Cage lite 的工作台：左侧是浏览器、Claude Desktop、账号、插件和项目，右侧是环境里的终端"></div></div>
 </div></header>
 
 <main>
-<section class="band night"><div class="in">
-<div class="row"><div><h2>检查通过，才开外网</h2><p>环境启动或换节点后，先检查出站、DNS、IPv6、共享目录等 11 项，全部通过才放行外网。代理断开时，环境不会改走你电脑的直连网络。</p><p>这些限制在虚拟机外面执行，环境里的程序关不掉。</p></div><div class="gate"><img src="assets/network-checks-zh.png" width="1994" height="1263" loading="lazy" alt="网络与隔离检查：11 项全部通过，外网已放行"></div></div>
-<div class="row flip"><div><h2><span class="nb">Claude Desktop</span> <span class="nb">直接显示在窗口里</span></h2><p>浏览器和 Claude Desktop 运行在虚拟机中，画面直接显示在 Cage lite 的窗口里，默认用你电脑的显卡加速。</p><p>插件还能带来 Codex、Antigravity 等桌面应用。</p></div><img src="assets/claude-desktop-zh.png" width="1993" height="1263" loading="lazy" alt="在 Cage lite 窗口中运行的 Claude Desktop"></div>
-</div></section>
+<section class="band story"><div class="in"><p>让 AI 替你敲命令、装软件、改代码，是真的快。让它在你的整台电脑里随便走，是真的慌。所以，我们给了 Claude 一台自己的电脑。</p></div></section>
 
-<section class="band"><div class="in">
-<h2>日常要用的都在一个窗口</h2>
-<div class="list">
-<div><h3>终端与项目</h3><p>Claude 终端、普通终端、分屏和独立工作树。共享项目里可以建符号链接，<code>npm</code>、<code>pnpm</code>、<code>uv</code>、<code>git</code> 正常使用。</p></div>
-<div><h3>自己的代理</h3><p>导入 Clash/Mihomo 订阅或配置，也支持 HTTP 和 SOCKS5 节点，可以串联中转和出口。</p></div>
-<div><h3>多个 Claude 账号</h3><p>工作和个人账号各有自己的浏览器和登录状态，互不混用。</p></div>
-<div><h3>SSH 远程主机</h3><p>在侧栏保存自己的服务器，点一下就能连接。</p></div>
-<div><h3>插件</h3><p>从插件市场安装 MCP 工具和工作台页面。</p></div>
-<div><h3>应用内更新</h3><p>新版本在应用里下载安装，环境和数据都会保留。</p></div>
-</div></div></section>
+<section class="band peach" id="room"><div class="in row"><div><h2>给它一个房间。<br>不是整个家。</h2><p>Claude 只看得到默认工作区、下载暂存目录，和你亲手打开的项目。照片、文档、浏览器里的登录，统统留在门外。</p><p>点一个文件夹，把它交给 Claude。再点一下，收回来。</p><p class="note">交给它的是原文件，修改会直接生效。重要的项目，记得用 Git 或备份。</p></div>
+<div class="rooms"><div class="mine"><h3>你的电脑</h3><div class="shelf"><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>照片</button><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>文档</button><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>合同</button><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>网站</button><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>桌面</button></div></div><div class="cage"><h3>Claude 看得到的</h3><div class="shelf"><button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>my-app</button></div><svg class="crab guest" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#f47a4e"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg></div></div></div></section>
 
-<section class="band setup" id="install"><div class="in two">
-<div><h2>安装</h2><ol>
-<li>下载 <a data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest"><code>windows-amd64-setup.exe</code></a> 并运行。</li>
-<li>安装选项里的「信任 Cage lite 发布者证书」默认勾选。它会把本项目的自签名证书加入当前用户的受信任根证书；不勾选也能使用，但不能自动安装更新。</li>
-<li>打开 Cage lite，按向导创建本地账户、导入代理，等环境装好。</li>
-</ol>
-<p style="margin-top:22px">网络慢、首次安装总在下载时失败的，改用<a data-asset="windows-amd64-full-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">完整包</a>（约 1.8 GB），系统镜像和软件包都已经带上。</p></div>
-<div><h2>运行要求</h2><ul>
-<li>x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11</li>
-<li>BIOS/UEFI 已开启 CPU 虚拟化，Windows 已开启「Windows 虚拟机监控程序平台」</li>
-<li>环境的虚拟磁盘初始上限为 24 GiB</li>
-<li>自己的代理和 Claude 账号，Cage lite 不提供</li>
-</ul></div>
-</div></section>
+<section class="band night" id="gate"><div class="in row flip"><div class="gate"><img src="assets/network-checks-zh.png" width="1994" height="1263" alt="网络与隔离检查：11 项全部通过，外网已放行" loading="lazy"></div><div><h2>十一道关。<br>全过，才放行。</h2><p>每次启动或换节点，先查出站、DNS、IPv6、共享目录等 11 项。少过一项，外网都不开。</p><p>代理断了？闸门落下，绝不改走你的直连网络。闸门装在虚拟机外面，里面的程序就算拿到 sudo，也打不开。</p></div></div></section>
 
-<section class="band" id="faq"><div class="in">
-<h2>常见问题</h2>
-<div class="faq">
-<details open><summary>Cage lite 和 Claude Cage 是什么关系？</summary><p>Cage lite 是 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 的独立分支，由另外的维护者开发，只发布 Windows 版。它会按需合入原项目的修复，更新从自己的仓库获取。</p></details>
+<section class="band blue" id="power"><div class="in row"><div><h2>你的显卡，<br>火力全开。</h2><p>浏览器和 Claude Desktop 的画面由你电脑的显卡绘制，直接显示在窗口里。滚动、拖动、3D 网页，都跟着屏幕的刷新率走。</p></div><div class="spin3d"><canvas id="crab-3d" width="560" height="460" aria-hidden="true"></canvas><p class="note">拖一拖，让它转起来</p></div></div>
+<div class="in facts"><div><strong>OpenGL 4.5</strong><p>网页里的 WebGL 用的是真显卡</p></div><div><strong>AVX-512</strong><p>处理器支持的指令，环境里也能用</p></div><div><strong>可变刷新率</strong><p>屏幕多快，画面就多快</p></div></div></section>
+
+<section class="band race"><div class="in"><h2>泡杯茶？<br>来不及了。</h2><p class="lead">从点下启动到可以干活，由约 80 秒缩短到 41–54 秒。</p>
+<div class="tracks"><div class="track old"><b>以前</b><div class="lane"><i></i><svg class="crab runner" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#a3a29c"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg></div><span>约 80 秒</span></div><div class="track now"><b>现在</b><div class="lane"><i></i><svg class="crab runner" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#f47a4e"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg></div><span>41–54 秒</span></div></div>
+<p class="note">在我们的测试环境上测得，不同电脑会有差异。</p></div></section>
+
+<section class="band sand"><div class="in row flip"><div class="fan" aria-hidden="true"><div class="card"><p><i></i><i></i><i></i>claude.ai</p><svg class="crab " viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#f47a4e"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><b>工作</b></div><div class="card"><p><i></i><i></i><i></i>claude.ai</p><svg class="crab " viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#1557c0"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><b>个人</b></div><div class="card"><p><i></i><i></i><i></i>claude.ai</p><svg class="crab " viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#20201f"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#fffdf8" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><b>副业</b></div></div><div><h2>工作归工作。<br>生活归生活。</h2><p>每个 Claude 账号都有自己的浏览器、自己的登录状态，还能指定自己的网络出口。几个账号同时开着，各忙各的，互不串门。</p></div></div></section>
+
+<section class="band night"><div class="in"><h2>不止 Claude。</h2><div class="two apps"><p>Claude Desktop 就在窗口里打开，和本机应用一样顺手。</p><p>装上插件，Codex、Antigravity 也能搬进来，还有插件市场里的 MCP 工具。大家住进同一个环境，守同一套规矩。</p></div><div class="lean"><img src="assets/claude-desktop-zh.png" width="1994" height="1263" alt="在 Cage lite 窗口中运行的 Claude Desktop" loading="lazy"></div></div></section>
+
+<section class="band"><div class="in"><h2>细节，也下了功夫。</h2><div class="list"><div><h3>HTTP/3，照跑</h3><p>出口节点支持 UDP，HTTP/3 和 QUIC 就能用。数据只从出口走。</p></div><div><h3>订阅，拿来就用</h3><p>Clash/Mihomo、WireGuard、AmneziaWG、HTTP、SOCKS5 都能导入，中转和出口可以串联。</p></div><div><h3>npm 装得顺</h3><p>共享项目里可以建符号链接，<code>npm</code>、<code>pnpm</code>、<code>uv</code>、<code>git</code> 不再卡在这一步。</p></div><div><h3>内存，有借有还</h3><p>内存设为自动，环境用不着的部分会还给 Windows。</p></div><div><h3>出错，说人话</h3><p>哪一步失败、为什么、保留了什么、看哪份日志，一张卡片写清楚。</p></div><div><h3>终端，随你摆</h3><p>分屏、独立工作树、多个 Claude 会话并排干活。</p></div><div><h3>服务器，一点就到</h3><p>SSH 主机收在侧栏里，也能接入 Tailscale 和局域网设备。</p></div><div><h3>更新，不用重来</h3><p>在应用里下载补丁就行，环境和数据都会保留。</p></div><div><h3>源码，全部公开</h3><p>MIT 许可。每个版本改了什么、还有什么没修好，都写在发布说明里。</p></div></div></div></section>
+
+<section class="band peach" id="install"><div class="in two"><div><h2>三步，搬进去。</h2><ol><li>下载 <a data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">安装包</a>并运行。</li><li>安装选项里的「信任 Cage lite 发布者证书」默认勾选。它会把本项目的自签名证书加入当前用户的受信任根证书；不勾选也能使用，但不能自动安装更新。</li><li>打开 Cage lite，跟着向导创建本地账户、导入代理，等环境装好。</li></ol><p class="after">网络慢？用<a data-asset="windows-amd64-full-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">完整包</a>（约 1.8 GB），系统镜像和软件包都已经带上。</p></div><div><h2>开始之前</h2><ul><li>x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11</li><li>BIOS/UEFI 已开启 CPU 虚拟化，Windows 已开启「Windows 虚拟机监控程序平台」</li><li>环境的虚拟磁盘初始上限为 24 GiB</li><li>自己的代理和 Claude 账号，Cage lite 不提供</li></ul></div></div></section>
+
+<section class="band" id="faq"><div class="in"><h2>常见问题</h2><div class="faq"><details open><summary>Cage lite 和 Claude Cage 是什么关系？</summary><p>Cage lite 是 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 的独立分支，由另外的维护者开发，只发布 Windows 版。它会按需合入原项目的修复，更新从自己的仓库获取。</p></details>
 <details><summary>已经装了 Claude Cage，可以换成 Cage lite 吗？</summary><p>可以，直接覆盖安装，环境和数据都会保留。</p></details>
 <details><summary>需要先装 WSL、Docker 或 Hyper-V 吗？</summary><p>不需要 WSL、Docker 和 Hyper-V 管理工具，只要开启「Windows 虚拟机监控程序平台」。</p></details>
-<details><summary>Claude 能看到我电脑上的哪些文件？</summary><p>只有默认工作区、你明确打开的项目文件夹和下载暂存目录。这些文件夹里的修改和删除会直接作用于 Windows 上的原文件，重要的项目请先备份或用 Git 管理。</p></details>
+<details><summary>隔离是万能的吗？</summary><p>不是。共享给它的文件夹可以被修改和删除，同一环境里的项目之间也没有隔离。虚拟机或浏览器自身的漏洞、你在 Windows 上运行项目里的脚本，也不在这层隔离的防护范围内。</p></details>
 <details><summary>下载或安装很慢怎么办？</summary><p>用完整包安装，首次安装要下载的系统镜像、软件包和开发工具都在里面。</p></details>
-<details><summary>有 Mac 版或 Linux 版吗？</summary><p>Cage lite 目前只发布 Windows 版。</p></details>
-</div></div></section>
+<details><summary>有 Mac 版或 Linux 版吗？</summary><p>Cage lite 目前只发布 Windows 版。</p></details></div></div></section>
+
+<section class="band end"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>房间收拾好了。<br>请 Claude 进来吧。</h2><p class="lead">免费。开源。现在就能用。</p><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载</a></div></div></section>
 </main>
 
-<footer><div class="in">
-<div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div>
-<p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p>
-<p>以 MIT 许可发布，随附组件保留各自的许可。</p>
-</div></footer>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
 <script src="assets/latest.js" defer></script>
 <script src="assets/motion.js" defer></script>
 </body>
