@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cage lite: run Claude Code and Claude Desktop isolated on Windows</title>
+<meta name="description" content="Cage lite is free, open-source Windows software that runs Claude Code, Claude Desktop and a browser inside an isolated Debian virtual machine and shares only the folders you open. No WSL or Docker needed.">
+<link rel="canonical" href="https://gege-tlph.github.io/cage-lite/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/cage-lite/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/cage-lite/en/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cage lite: run Claude Code and Claude Desktop isolated on Windows">
+<meta property="og:description" content="Claude Code, Claude Desktop and the browser live in an isolated virtual machine that sees only the folders you open.">
+<meta property="og:url" content="https://gege-tlph.github.io/cage-lite/en/">
+<meta property="og:image" content="https://gege-tlph.github.io/cage-lite/assets/workbench-en.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cage lite","operatingSystem":"Windows 10 22H2, Windows 11","applicationCategory":"DeveloperApplication","url":"https://gege-tlph.github.io/cage-lite/en/","downloadUrl":"https://github.com/gege-tlph/Claude-Cage/releases/latest","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<nav>
+<a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="38" height="33">Cage lite</a>
+<a href="#install">Install</a><a href="#faq">Questions</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">Guide (Chinese)</a><a href="https://github.com/gege-tlph/Claude-Cage">Source</a><a href="../" lang="zh-CN">简体中文</a>
+</nav>
+<h1>Run <span class="nb">Claude Code</span> and <span class="nb">Claude Desktop</span> isolated on Windows</h1>
+<p class="lead">Cage lite puts Claude Code, Claude Desktop and a browser in their own Linux virtual machine and shares only the folders you open. It is free and open source, and needs neither WSL nor Docker.</p>
+<div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Download for Windows</a><a class="btn" href="https://github.com/gege-tlph/Claude-Cage">View the source</a></div>
+<p class="note">Windows 10 22H2 or Windows 11, x64 <span data-size="windows-amd64-setup.exe"></span></p>
+<div class="shot">
+<svg class="pet" viewBox="116 274 694 423" aria-hidden="true"><path fill="#fffdf8" d="M190 274h547v167h73v94h-73v82h-41v80h-111v-80H392v80H230v-80h-40v-82h-74v-94h74z"/><path fill="#20201f" d="M338 345h51v95h-51zM537 345h51v95h-51z"/></svg>
+<img src="../assets/workbench-en.png" alt="The Cage lite workbench: browser, Claude Desktop, accounts, plugins and projects on the left, a terminal inside the environment on the right">
+</div>
+</div></header>
+
+<main>
+<section class="band night"><div class="in">
+<div class="row"><div><h2>Internet access opens after the checks pass</h2><p>When the environment starts or changes node, Cage lite runs 11 checks, including outbound traffic, DNS, IPv6 and shared folders. Access opens only when all of them pass. If the proxy drops, the environment does not fall back to your computer's direct connection.</p><p>These limits are enforced outside the virtual machine, so programs inside cannot turn them off.</p></div><img src="../assets/network-checks-en.png" loading="lazy" alt="Network and isolation checks: all 11 passed and internet access is open"></div>
+<div class="row flip"><div><h2>Claude Desktop, right in the window</h2><p>The browser and Claude Desktop run in the virtual machine and appear directly in the Cage lite window, accelerated by your graphics card by default.</p><p>Plugins can also bring desktop apps such as Codex and Antigravity.</p></div><img src="../assets/claude-desktop-en.png" loading="lazy" alt="Claude Desktop running in the Cage lite window"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Everyday tools in one window</h2>
+<div class="list">
+<div><h3>Terminals and projects</h3><p>Claude terminals, plain terminals, split view and separate worktrees. Shared projects support symbolic links, so <code>npm</code>, <code>pnpm</code>, <code>uv</code> and <code>git</code> work normally.</p></div>
+<div><h3>Your own proxy</h3><p>Import a Clash/Mihomo subscription or configuration, or an HTTP or SOCKS5 node, and chain a relay and an exit if you need to.</p></div>
+<div><h3>Several Claude accounts</h3><p>Work and personal accounts each keep their own browser and sign-in.</p></div>
+<div><h3>SSH hosts</h3><p>Keep your own servers in the sidebar and connect with one click.</p></div>
+<div><h3>Plugins</h3><p>Install MCP tools and workbench pages from the plugin market.</p></div>
+<div><h3>In-app updates</h3><p>New versions download and install from the app. Your environment and data are kept.</p></div>
+</div></div></section>
+
+<section class="band setup" id="install"><div class="in two">
+<div><h2>Install</h2><ol>
+<li>Download <a data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest"><code>windows-amd64-setup.exe</code></a> and run it.</li>
+<li>“Trust the Cage lite publisher certificate” is checked by default. It adds this project's self-signed certificate to the current user's trusted root certificates. Cage lite works without it, but updates cannot install automatically.</li>
+<li>Open Cage lite and follow the steps to create a local account, import a proxy and set up the environment.</li>
+</ol>
+<p style="margin-top:22px">If the first setup keeps failing on downloads, use the <a data-asset="windows-amd64-full-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">full package</a> (about 1.8 GB), which already holds the system image and packages.</p></div>
+<div><h2>Requirements</h2><ul>
+<li>x64 Windows 10 22H2, Windows 10 Enterprise or IoT Enterprise LTSC 2021, or Windows 11</li>
+<li>CPU virtualization enabled in BIOS/UEFI, and Windows Hypervisor Platform turned on</li>
+<li>Disk space: the environment's virtual disk starts with a 24 GiB limit</li>
+<li>Your own proxy and Claude account; Cage lite provides neither</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+<h2>Questions</h2>
+<div class="faq">
+<details open><summary>How does Cage lite relate to Claude Cage?</summary><p>Cage lite is an independent fork of <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> with its own maintainer, released for Windows only. It takes fixes from the original project as needed and gets updates from its own repository.</p></details>
+<details><summary>Can I switch from Claude Cage?</summary><p>Yes. Install Cage lite over it; the environment and data are kept.</p></details>
+<details><summary>Do I need WSL, Docker or Hyper-V?</summary><p>You do not need WSL, Docker or the Hyper-V management tools. Only Windows Hypervisor Platform has to be turned on.</p></details>
+<details><summary>Which of my files can Claude see?</summary><p>Only the default workspace, the project folders you open and the download staging folder. Changes and deletions there apply directly to the original files on Windows, so back up important projects or keep them in Git.</p></details>
+<details><summary>What if downloads are slow?</summary><p>Use the full package. It holds the system image, packages and developer tools that the first setup would otherwise download.</p></details>
+<details><summary>Is there a Mac or Linux version?</summary><p>Cage lite is released for Windows only.</p></details>
+</div></div></section>
+</main>
+
+<footer><div class="in">
+<div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">All versions</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">Report a problem</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">Guide (Chinese)</a><a href="https://github.com/gege-tlph/Claude-Cage">Source code</a></div>
+<p>Cage lite is an independent community project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+<p>Released under the MIT license. Bundled components keep their own licenses.</p>
+</div></footer>
+<script src="../assets/latest.js" defer></script>
+</body>
+</html>

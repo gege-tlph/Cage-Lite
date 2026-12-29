@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop</title>
+<meta name="description" content="Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的 Debian 虚拟机里运行，只共享你打开的文件夹。不需要 WSL 或 Docker。">
+<link rel="canonical" href="https://gege-tlph.github.io/cage-lite/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/cage-lite/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/cage-lite/en/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop">
+<meta property="og:description" content="Claude Code、Claude Desktop 和浏览器都在一台隔离的虚拟机里，只共享你打开的文件夹。">
+<meta property="og:url" content="https://gege-tlph.github.io/cage-lite/">
+<meta property="og:image" content="https://gege-tlph.github.io/cage-lite/assets/workbench-zh.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cage lite","operatingSystem":"Windows 10 22H2, Windows 11","applicationCategory":"DeveloperApplication","url":"https://gege-tlph.github.io/cage-lite/","downloadUrl":"https://github.com/gege-tlph/Claude-Cage/releases/latest","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<nav>
+<a class="brand" href="./"><img src="assets/icon.svg" alt="" width="38" height="33">Cage lite</a>
+<a href="#install">安装</a><a href="#faq">常见问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a href="en/" lang="en">English</a>
+</nav>
+<h1>在 Windows 上隔离运行 <span class="nb">Claude Code</span> 和 <span class="nb">Claude Desktop</span></h1>
+<p class="lead">Cage lite 把 Claude Code、Claude Desktop 和浏览器放进一台独立的 Linux 虚拟机，只共享你打开的文件夹。免费开源，不需要 WSL 或 Docker。</p>
+<div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">下载 Windows 版</a><a class="btn" href="https://github.com/gege-tlph/Claude-Cage/wiki">看使用教程</a></div>
+<p class="note">Windows 10 22H2 或 Windows 11，x64 <span data-size="windows-amd64-setup.exe"></span></p>
+<div class="shot">
+<svg class="pet" viewBox="116 274 694 423" aria-hidden="true"><path fill="#fffdf8" d="M190 274h547v167h73v94h-73v82h-41v80h-111v-80H392v80H230v-80h-40v-82h-74v-94h74z"/><path fill="#20201f" d="M338 345h51v95h-51zM537 345h51v95h-51z"/></svg>
+<img src="assets/workbench-zh.png" width="1994" height="1263" alt="Cage lite 的工作台：左侧是浏览器、Claude Desktop、账号、插件和项目，右侧是环境里的终端">
+</div>
+</div></header>
+
+<main>
+<section class="band night"><div class="in">
+<div class="row"><div><h2>检查通过，才开外网</h2><p>环境启动或换节点后，先检查出站、DNS、IPv6、共享目录等 11 项，全部通过才放行外网。代理断开时，环境不会改走你电脑的直连网络。</p><p>这些限制在虚拟机外面执行，环境里的程序关不掉。</p></div><img src="assets/network-checks-zh.png" width="1994" height="1263" loading="lazy" alt="网络与隔离检查：11 项全部通过，外网已放行"></div>
+<div class="row flip"><div><h2><span class="nb">Claude Desktop</span> <span class="nb">直接显示在窗口里</span></h2><p>浏览器和 Claude Desktop 运行在虚拟机中，画面直接显示在 Cage lite 的窗口里，默认用你电脑的显卡加速。</p><p>插件还能带来 Codex、Antigravity 等桌面应用。</p></div><img src="assets/claude-desktop-zh.png" width="1993" height="1263" loading="lazy" alt="在 Cage lite 窗口中运行的 Claude Desktop"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>日常要用的都在一个窗口</h2>
+<div class="list">
+<div><h3>终端与项目</h3><p>Claude 终端、普通终端、分屏和独立工作树。共享项目里可以建符号链接，<code>npm</code>、<code>pnpm</code>、<code>uv</code>、<code>git</code> 正常使用。</p></div>
+<div><h3>自己的代理</h3><p>导入 Clash/Mihomo 订阅或配置，也支持 HTTP 和 SOCKS5 节点，可以串联中转和出口。</p></div>
+<div><h3>多个 Claude 账号</h3><p>工作和个人账号各有自己的浏览器和登录状态，互不混用。</p></div>
+<div><h3>SSH 远程主机</h3><p>在侧栏保存自己的服务器，点一下就能连接。</p></div>
+<div><h3>插件</h3><p>从插件市场安装 MCP 工具和工作台页面。</p></div>
+<div><h3>应用内更新</h3><p>新版本在应用里下载安装，环境和数据都会保留。</p></div>
+</div></div></section>
+
+<section class="band setup" id="install"><div class="in two">
+<div><h2>安装</h2><ol>
+<li>下载 <a data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest"><code>windows-amd64-setup.exe</code></a> 并运行。</li>
+<li>安装选项里的「信任 Cage lite 发布者证书」默认勾选。它会把本项目的自签名证书加入当前用户的受信任根证书；不勾选也能使用，但不能自动安装更新。</li>
+<li>打开 Cage lite，按向导创建本地账户、导入代理，等环境装好。</li>
+</ol>
+<p style="margin-top:22px">网络慢、首次安装总在下载时失败的，改用<a data-asset="windows-amd64-full-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">完整包</a>（约 1.8 GB），系统镜像和软件包都已经带上。</p></div>
+<div><h2>运行要求</h2><ul>
+<li>x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11</li>
+<li>BIOS/UEFI 已开启 CPU 虚拟化，Windows 已开启「Windows 虚拟机监控程序平台」</li>
+<li>环境的虚拟磁盘初始上限为 24 GiB</li>
+<li>自己的代理和 Claude 账号，Cage lite 不提供</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+<h2>常见问题</h2>
+<div class="faq">
+<details open><summary>Cage lite 和 Claude Cage 是什么关系？</summary><p>Cage lite 是 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 的独立分支，由另外的维护者开发，只发布 Windows 版。它会按需合入原项目的修复，更新从自己的仓库获取。</p></details>
+<details><summary>已经装了 Claude Cage，可以换成 Cage lite 吗？</summary><p>可以，直接覆盖安装，环境和数据都会保留。</p></details>
+<details><summary>需要先装 WSL、Docker 或 Hyper-V 吗？</summary><p>不需要 WSL、Docker 和 Hyper-V 管理工具，只要开启「Windows 虚拟机监控程序平台」。</p></details>
+<details><summary>Claude 能看到我电脑上的哪些文件？</summary><p>只有默认工作区、你明确打开的项目文件夹和下载暂存目录。这些文件夹里的修改和删除会直接作用于 Windows 上的原文件，重要的项目请先备份或用 Git 管理。</p></details>
+<details><summary>下载或安装很慢怎么办？</summary><p>用完整包安装，首次安装要下载的系统镜像、软件包和开发工具都在里面。</p></details>
+<details><summary>有 Mac 版或 Linux 版吗？</summary><p>Cage lite 目前只发布 Windows 版。</p></details>
+</div></div></section>
+</main>
+
+<footer><div class="in">
+<div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="https://github.com/gege-tlph/Claude-Cage/wiki">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div>
+<p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p>
+<p>以 MIT 许可发布，随附组件保留各自的许可。</p>
+</div></footer>
+<script src="assets/latest.js" defer></script>
+</body>
+</html>
