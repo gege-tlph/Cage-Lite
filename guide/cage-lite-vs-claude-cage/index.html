@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cage lite 和 Claude Cage 有什么区别？怎么选、怎么换</title>
+<meta name="description" content="Cage lite 是 Claude Cage 的独立分支，只做 Windows 版。这篇说明两者在平台、画面、网络和更新上的区别，谁更适合你，以及怎么从 Claude Cage 换到 Cage lite。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="x-default" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Cage lite 和 Claude Cage 有什么区别？怎么选、怎么换">
+<meta property="og:description" content="Cage lite 是 Claude Cage 的独立分支，只做 Windows 版。这篇说明两者在平台、画面、网络和更新上的区别，谁更适合你，以及怎么从 Claude Cage 换到 Cage lite。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cage lite 和 Claude Cage 有什么区别？怎么选、怎么换","description":"Cage lite 是 Claude Cage 的独立分支，只做 Windows 版。这篇说明两者在平台、画面、网络和更新上的区别，谁更适合你，以及怎么从 Claude Cage 换到 Cage lite。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"和 Claude Cage 的区别","item":"https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/guide/cage-lite-vs-claude-cage/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>Cage lite 和 Claude Cage 有什么区别？怎么选、怎么换</h1><p><a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 是把 Claude Code 和 Claude Desktop 放进本地隔离环境的开源项目，在 GitHub 上有一万多颗星。Cage lite 是从它分出来的<strong>独立分支</strong>，由另外的维护者开发，不是 Claude Cage 的官方版本，也不是它的精简试用版。</p>
+<p>两者的核心思路一样：在你的电脑上运行一台 Debian 13 虚拟机，Claude 在里面工作，只共享你打开的文件夹，联网先检查再放行。这些基础来自 Claude Cage，感谢原项目。</p>
+<h2>先看结论</h2>
+<ul>
+<li><strong>用 Mac 或 Linux，想在手机上接着干活，或者需要中英文以外的界面</strong>：选 <a href="https://claude-cage.com/">Claude Cage</a>。</li>
+<li><strong>用 Windows，看重画面流畅、显卡加速和性能</strong>：选 Cage lite。</li>
+</ul>
+<h2>对比</h2>
+<p>以下按 2026 年 12 月 29 日两边的公开文档整理：Claude Cage 0.2.9，Cage lite 0.3.6。两个项目更新都很快，以各自的发布说明为准。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Cage</th>
+<th>Cage lite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平台</td>
+<td>macOS、Windows、Linux，另有手机端</td>
+<td>只有 Windows</td>
+</tr>
+<tr>
+<td>界面语言</td>
+<td>十几种</td>
+<td>简体中文、英文</td>
+</tr>
+<tr>
+<td>画面显示</td>
+<td>文档没有写显卡加速</td>
+<td>直接显示在窗口里，默认用本机显卡加速</td>
+</tr>
+<tr>
+<td>处理器指令</td>
+<td>文档没有写</td>
+<td>处理器支持的 AVX、AVX2、AVX-512 在环境里可用</td>
+</tr>
+<tr>
+<td>公网 UDP、HTTP/3</td>
+<td>文档写明受限</td>
+<td>出口节点支持就能用</td>
+</tr>
+<tr>
+<td>环境浏览器</td>
+<td>Firefox ESR</td>
+<td>Chromium</td>
+</tr>
+<tr>
+<td>离线完整包</td>
+<td>发布页没有提供</td>
+<td>有，约 1.8 GB，首次安装不用再下载系统和软件包</td>
+</tr>
+<tr>
+<td>插件市场</td>
+<td><a href="https://github.com/Lee-xeo/cage-plugins">cage-plugins</a></td>
+<td>用同一个市场</td>
+</tr>
+<tr>
+<td>更新来源</td>
+<td>Claude Cage 的发布页</td>
+<td>Cage lite 自己的发布页</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>MIT</td>
+<td>MIT</td>
+</tr>
+</tbody></table></div>
+<h2>从 Claude Cage 换到 Cage lite</h2>
+<ol>
+<li>先保存工作，提交项目里的改动。</li>
+<li>在 Claude Cage 里停止环境并退出。</li>
+<li>重要的数据先备份：把 <code>%USERPROFILE%\.claude-cage</code> 复制到别处。</li>
+<li>下载 <a href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Cage lite 安装包</a>，直接覆盖安装。原来的环境、账号和设置会沿用。</li>
+</ol>
+<p>两点提醒：</p>
+<ul>
+<li>两者使用同一个安装位置和数据文件夹，<strong>不能同时安装</strong>。</li>
+<li>我们没有逐一测试 Claude Cage 的每个版本，也没有测试过再换回去，所以第 3 步的备份不要省。</li>
+</ul>
+<h2>常见疑问</h2>
+<p><strong>Cage lite 会跟进 Claude Cage 的更新吗？</strong> 会按需合入原项目的修复，不是每一项都合，也不保证时间。</p>
+<p><strong>遇到问题找谁？</strong> 用的是 Cage lite，就到 <a href="https://github.com/gege-tlph/Claude-Cage/issues">Cage lite 的 Issues</a> 反馈，不要去打扰原项目。</p>
+<p><strong>哪个更安全？</strong> 隔离方式同出一源，都能挡住环境访问没有共享的文件夹，也都挡不住你共享进去的文件被修改。想看几种隔离思路的差别，见<a href="../claude-code-windows-isolation/">几种隔离方案怎么选</a>。</p>
+<p>决定试试的话，从<a href="../install/">安装教程</a>开始。</p>
+<p class="next"><a href="../claude-code-windows-isolation/">下一篇：几种隔离方案对比</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../cage-lite-vs-claude-cage/" aria-current="page">和 Claude Cage 的区别</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="../../guide/cage-lite-vs-claude-cage/">和 Claude Cage 的区别</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

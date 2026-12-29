@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/en: change the text there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cage lite vs Claude Cage: differences, which to choose and how to switch</title>
+<meta name="description" content="Cage lite is an independent, Windows-only fork of Claude Cage. See how the two differ in platforms, display, networking and updates, which one suits you, and how to switch.">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<link rel="alternate" hreflang="x-default" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cage lite vs Claude Cage: differences, which to choose and how to switch">
+<meta property="og:description" content="Cage lite is an independent, Windows-only fork of Claude Cage. See how the two differ in platforms, display, networking and updates, which one suits you, and how to switch.">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cage lite vs Claude Cage: differences, which to choose and how to switch","description":"Cage lite is an independent, Windows-only fork of Claude Cage. See how the two differ in platforms, display, networking and updates, which one suits you, and how to switch.","inLanguage":"en","url":"https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-en.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gege-tlph.github.io/Cage-Lite/en/"},{"@type":"ListItem","position":2,"name":"Cage lite vs Claude Cage","item":"https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../#install">Download</a><a href="https://github.com/gege-tlph/Claude-Cage">Source</a><a class="lang" href="../../../guide/cage-lite-vs-claude-cage/" hreflang="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs alone"><article><h1>Cage lite vs Claude Cage: differences, which to choose and how to switch</h1><p><a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> is the open-source project that runs Claude Code and Claude Desktop in an isolated local environment, with more than ten thousand stars on GitHub. Cage lite is an <strong>independent fork</strong> with its own maintainer. It is not an official Claude Cage edition, nor a cut-down trial.</p>
+<p>The core idea is the same: a Debian 13 virtual machine on your computer where Claude works, sharing only the folders you open and going online only after checks. That foundation comes from Claude Cage, and we are grateful for it.</p>
+<h2>The short answer</h2>
+<ul>
+<li><strong>You use a Mac or Linux, want to continue work from a phone app, or need a language other than Chinese or English</strong>: choose <a href="https://claude-cage.com/">Claude Cage</a>.</li>
+<li><strong>You use Windows and care about smooth, GPU-accelerated display and performance</strong>: choose Cage lite.</li>
+</ul>
+<h2>Side by side</h2>
+<p>Based on both projects&#39; public documentation on 29 December 2026: Claude Cage 0.2.9 and Cage lite 0.3.6. Both change quickly, so check their release notes.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Cage</th>
+<th>Cage lite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Platforms</td>
+<td>macOS, Windows and Linux, plus a phone app</td>
+<td>Windows only</td>
+</tr>
+<tr>
+<td>Interface languages</td>
+<td>More than ten</td>
+<td>Simplified Chinese and English</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>GPU acceleration is not documented</td>
+<td>Drawn directly in the window, accelerated by your graphics card by default</td>
+</tr>
+<tr>
+<td>Processor instructions</td>
+<td>Not documented</td>
+<td>AVX, AVX2 and AVX-512 available inside if your processor has them</td>
+</tr>
+<tr>
+<td>Public UDP and HTTP/3</td>
+<td>Documented as restricted</td>
+<td>Work when the exit node supports them</td>
+</tr>
+<tr>
+<td>Environment browser</td>
+<td>Firefox ESR</td>
+<td>Chromium</td>
+</tr>
+<tr>
+<td>Full offline package</td>
+<td>Not on the release page</td>
+<td>Yes, about 1.8 GB, so the first setup does not download the system and packages</td>
+</tr>
+<tr>
+<td>Plugin market</td>
+<td><a href="https://github.com/Lee-xeo/cage-plugins">cage-plugins</a></td>
+<td>The same market</td>
+</tr>
+<tr>
+<td>Updates from</td>
+<td>Claude Cage releases</td>
+<td>Cage lite&#39;s own releases</td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT</td>
+<td>MIT</td>
+</tr>
+</tbody></table></div>
+<h2>Switching from Claude Cage</h2>
+<ol>
+<li>Save your work and commit changes in your projects.</li>
+<li>Stop the environment in Claude Cage and quit.</li>
+<li>Back up important data: copy <code>%USERPROFILE%\.claude-cage</code> somewhere else.</li>
+<li>Download the <a href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Cage lite installer</a> and install over it. Your environment, accounts and settings carry over.</li>
+</ol>
+<p>Two things to know:</p>
+<ul>
+<li>Both use the same install location and data folder, so they <strong>cannot be installed side by side</strong>.</li>
+<li>We have not tested every Claude Cage version, nor switching back afterwards. Do not skip the backup in step 3.</li>
+</ul>
+<h2>Common questions</h2>
+<p><strong>Does Cage lite follow Claude Cage&#39;s updates?</strong> It takes fixes from the original project as needed. Not every change is taken, and there is no schedule.</p>
+<p><strong>Where do I report problems?</strong> If you use Cage lite, report them in <a href="https://github.com/gege-tlph/Claude-Cage/issues">Cage lite&#39;s issues</a>, not to the original project.</p>
+<p><strong>Which one is safer?</strong> The isolation has the same origin. Both keep the environment away from folders you have not shared, and neither protects shared files from being changed. For the wider picture, see <a href="../claude-code-windows-isolation/">ways to isolate Claude Code on Windows</a>.</p>
+<p>Ready to try it? <a href="../../#install">Download Cage lite</a>.</p>
+<p class="next"><a href="../claude-code-windows-isolation/">Next: Ways to isolate Claude Code on Windows</a></p></article></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>Give Claude a room of its own.</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Download Cage lite free</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">All versions</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">Report a problem</a><a href="../../guide/claude-code-windows-isolation/">Ways to isolate Claude Code</a><a href="../../guide/cage-lite-vs-claude-cage/">Cage lite vs Claude Cage</a><a href="../../../guide/">Guide (Chinese)</a><a href="https://github.com/gege-tlph/Claude-Cage">Source code</a></div><p>Cage lite is an independent community project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</p><p>Released under the MIT license. Bundled components keep their own licenses.</p></div></footer>
+<script src="../../../assets/latest.js" defer></script>
+</body>
+</html>

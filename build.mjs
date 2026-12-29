@@ -15,7 +15,7 @@ const pages = {
   zh: {
     lang: 'zh-CN', file: 'index.html', root: '', url: site, other: 'en/', otherLang: 'en', otherName: 'English',
     title: 'Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop',
-    description: 'Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的虚拟机里运行，只共享你打开的文件夹。显卡加速，联网先检查再放行，不需要 WSL 或 Docker。',
+    description: 'Cage lite 是 Claude Cage 的 Windows 独立分支，免费开源，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的虚拟机里运行，只共享你打开的文件夹。显卡加速，联网先检查再放行，不需要 WSL 或 Docker。',
     nav: [['#room', '隔离'], ['#power', '性能'], ['#install', '安装'], ['#faq', '常见问题'], ['guide/', '教程'], [fork, '源码']],
     kind: 'Claude Code 和 Claude Desktop 的 Windows 隔离环境',
     h1: ['放手交给 <span class="nb">Claude。</span>', '电脑还是你的。'],
@@ -48,7 +48,7 @@ const pages = {
       `网络慢？用<a data-asset="windows-amd64-full-setup.exe" href="${latest}">完整包</a>（约 1.8 GB），系统镜像和软件包都已经带上。`],
     req: ['开始之前', ['x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11', 'BIOS/UEFI 已开启 CPU 虚拟化，Windows 已开启「Windows 虚拟机监控程序平台」', '环境的虚拟磁盘初始上限为 24 GiB', '自己的代理和 Claude 账号，Cage lite 不提供']],
     faq: ['常见问题', [
-      ['Cage lite 和 Claude Cage 是什么关系？', 'Cage lite 是 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 的独立分支，由另外的维护者开发，只发布 Windows 版。它会按需合入原项目的修复，更新从自己的仓库获取。'],
+      ['Cage lite 和 Claude Cage 是什么关系？', 'Cage lite 是 <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> 的独立分支，由另外的维护者开发，只发布 Windows 版。它会按需合入原项目的修复，更新从自己的仓库获取。<a href="guide/cage-lite-vs-claude-cage/">看详细对比</a>。'],
       ['已经装了 Claude Cage，可以换成 Cage lite 吗？', '可以，直接覆盖安装，环境和数据都会保留。'],
       ['需要先装 WSL、Docker 或 Hyper-V 吗？', '不需要 WSL、Docker 和 Hyper-V 管理工具，只要开启「Windows 虚拟机监控程序平台」。'],
       ['隔离是万能的吗？', '不是。共享给它的文件夹可以被修改和删除，同一环境里的项目之间也没有隔离。虚拟机或浏览器自身的漏洞、你在 Windows 上运行项目里的脚本，也不在这层隔离的防护范围内。'],
@@ -56,13 +56,13 @@ const pages = {
       ['和 WSL 2、Docker 比，有什么不同？', 'Cage lite 是一台完整的虚拟机，Claude Desktop 和浏览器也在里面，没打开的文件夹环境里看不到。占用也更多。详细对比见<a href="guide/claude-code-windows-isolation/">几种隔离方案怎么选</a>。'],
       ['有 Mac 版或 Linux 版吗？', 'Cage lite 目前只发布 Windows 版。']]],
     end: ['房间收拾好了。<br>请 Claude 进来吧。', '免费。开源。现在就能用。'],
-    foot: [['全部版本', fork + '/releases'], ['反馈问题', fork + '/issues'], ['使用教程', 'guide/'], ['源代码', fork]],
+    foot: [['全部版本', fork + '/releases'], ['反馈问题', fork + '/issues'], ['使用教程', 'guide/'], ['和 Claude Cage 的区别', 'guide/cage-lite-vs-claude-cage/'], ['源代码', fork]],
     legal: ['Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。', '以 MIT 许可发布，随附组件保留各自的许可。'],
   },
   en: {
     lang: 'en', file: 'en/index.html', root: '../', url: site + 'en/', other: '../', otherLang: 'zh-CN', otherName: '简体中文',
     title: 'Cage lite: run Claude Code and Claude Desktop isolated on Windows',
-    description: 'Cage lite is free, open-source Windows software that runs Claude Code, Claude Desktop and a browser inside an isolated virtual machine and shares only the folders you open. GPU accelerated, checked before it goes online, no WSL or Docker needed.',
+    description: 'Cage lite, an independent Windows fork of Claude Cage, runs Claude Code, Claude Desktop and a browser inside an isolated virtual machine and shares only the folders you open. Free, open source and GPU accelerated, with no WSL or Docker needed.',
     nav: [['#room', 'Isolation'], ['#power', 'Performance'], ['guide/claude-code-windows-isolation/', 'Compare'], ['#install', 'Install'], ['#faq', 'Questions'], [fork, 'Source']],
     kind: 'An isolated home for Claude Code and Claude Desktop on Windows',
     h1: ['Let Claude loose.', 'Keep your PC yours.'],
@@ -95,7 +95,7 @@ const pages = {
       `Slow connection? The <a data-asset="windows-amd64-full-setup.exe" href="${latest}">full package</a> (about 1.8 GB) already holds the system image and packages.`],
     req: ['Before you start', ['x64 Windows 10 22H2, Windows 10 Enterprise or IoT Enterprise LTSC 2021, or Windows 11', 'CPU virtualization enabled in BIOS/UEFI, and Windows Hypervisor Platform turned on', 'Disk space: the environment’s virtual disk starts with a 24 GiB limit', 'Your own proxy and Claude account; Cage lite provides neither']],
     faq: ['Questions', [
-      ['How does Cage lite relate to Claude Cage?', 'Cage lite is an independent fork of <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> with its own maintainer, released for Windows only. It takes fixes from the original project as needed and gets updates from its own repository.'],
+      ['How does Cage lite relate to Claude Cage?', 'Cage lite is an independent fork of <a href="https://github.com/Lee-xeo/Claude-Cage">Claude Cage</a> with its own maintainer, released for Windows only. It takes fixes from the original project as needed and gets updates from its own repository. <a href="guide/cage-lite-vs-claude-cage/">See the full comparison</a>.'],
       ['Can I switch from Claude Cage?', 'Yes. Install Cage lite over it; the environment and data are kept.'],
       ['Do I need WSL, Docker or Hyper-V?', 'You do not need WSL, Docker or the Hyper-V management tools. Only Windows Hypervisor Platform has to be turned on.'],
       ['Does isolation cover everything?', 'No. Folders you share can be changed and deleted, and projects in the same environment are not isolated from each other. Flaws in the virtual machine or browser, and project scripts you run on Windows yourself, are outside what this isolation can protect against.'],
@@ -103,7 +103,7 @@ const pages = {
       ['How is this different from WSL 2 or Docker?', 'Cage lite is a complete virtual machine with Claude Desktop and a browser inside, and folders you have not opened are not there at all. It also uses more resources. See <a href="guide/claude-code-windows-isolation/">how the options compare</a>.'],
       ['Is there a Mac or Linux version?', 'Cage lite is released for Windows only.']]],
     end: ['The room is ready.<br>Let Claude in.', 'Free. Open source. Ready today.'],
-    foot: [['All versions', fork + '/releases'], ['Report a problem', fork + '/issues'], ['Ways to isolate Claude Code', 'guide/claude-code-windows-isolation/'], ['Guide (Chinese)', '../guide/'], ['Source code', fork]],
+    foot: [['All versions', fork + '/releases'], ['Report a problem', fork + '/issues'], ['Ways to isolate Claude Code', 'guide/claude-code-windows-isolation/'], ['Cage lite vs Claude Cage', 'guide/cage-lite-vs-claude-cage/'], ['Guide (Chinese)', '../guide/'], ['Source code', fork]],
     legal: ['Cage lite is an independent community project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.', 'Released under the MIT license. Bundled components keep their own licenses.'],
   },
 }
@@ -201,7 +201,7 @@ ${head({ ...t, key, a, alternates: { 'zh-CN': site, en: site + 'en/' }, data: [
 
 // Guides
 const images = JSON.parse(readFileSync(new URL('content/images.json', import.meta.url)))
-const order = ['install', 'first-run', 'projects', 'accounts', 'browser-desktop', 'network', 'plugins', 'settings', 'faq', 'claude-code-windows-isolation']
+const order = ['install', 'first-run', 'projects', 'accounts', 'browser-desktop', 'network', 'plugins', 'settings', 'faq', 'cage-lite-vs-claude-cage', 'claude-code-windows-isolation']
 const words = {
   zh: { home: '首页', guides: '使用教程', next: '下一篇', get: '免费下载 Cage lite', pitch: '让 Claude 住进自己的房间。', all: '从安装到第一个项目，按顺序看就行。', listTitle: 'Cage lite 使用教程：在 Windows 上隔离运行 Claude Code', listText: 'Cage lite 中文教程：安装、首次启动、代理、项目与终端、Claude 账号、Claude Desktop、插件、更新和常见问题。' },
   en: { home: 'Home', guides: 'Guides', next: 'Next', get: 'Download Cage lite free', pitch: 'Give Claude a room of its own.' },
@@ -248,7 +248,7 @@ for (const key of ['zh', 'en']) guides[key].forEach((g, i) => {
   const both = ['zh', 'en'].every(k => guides[k].some(x => x.slug === g.slug)), alternates = both ? { 'zh-CN': guideUrl('zh', g.slug), en: guideUrl('en', g.slug) } : {}
   const a = key === 'zh' ? '../../assets/' : '../../../assets/'
   const side = key === 'zh' ? `<nav class="side" aria-label="${w.guides}"><a href="../">${w.guides}</a><ol>${guides.zh.map(x => `<li><a href="../${x.slug}/"${x === g ? ' aria-current="page"' : ''}>${x.nav}</a></li>`).join('')}</ol></nav>` : ''
-  const main = `<div class="${side ? 'docs' : 'docs alone'}"><article><h1>${g.title}</h1>${render(g, a)}${next ? `<p class="next"><a href="../${next.slug}/">${w.next}：${next.nav}</a></p>` : ''}</article>${side}</div>`
+  const main = `<div class="${side ? 'docs' : 'docs alone'}"><article><h1>${g.title}</h1>${render(g, a)}${next ? `<p class="next"><a href="../${next.slug}/">${w.next}${key === 'zh' ? '：' : ': '}${next.nav}</a></p>` : ''}</article>${side}</div>`
   const data = [{ '@type': 'TechArticle', headline: g.title, description: g.description, inLanguage: pages[key].lang, url, image: `${site}assets/card-${key}.png`, author: { '@type': 'Organization', name: 'Cage lite', url: site }, ...(updated(source) && { dateModified: updated(source) }) }, crumbs(key, [g.nav, url])]
   out.push([`${key === 'en' ? 'en/' : ''}guide/${g.slug}/index.html`, shell(key, 2, { title: g.title, description: g.description, url, alternates, data, main, slug: g.slug }), url, alternates, source])
 })
