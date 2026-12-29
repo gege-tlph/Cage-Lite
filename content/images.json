@@ -1,0 +1,118 @@
+{
+ "browser-fingerprint-zh": [
+  1400,
+  916
+ ],
+ "claude-desktop-zh": [
+  1400,
+  887
+ ],
+ "desktop-launch-zh": [
+  1400,
+  887
+ ],
+ "first-run-1-account-zh": [
+  1400,
+  886
+ ],
+ "first-run-2-storage-zh": [
+  1400,
+  886
+ ],
+ "first-run-3-proxy-zh": [
+  1400,
+  886
+ ],
+ "first-run-4-subscription-zh": [
+  1400,
+  886
+ ],
+ "first-run-5-installing-zh": [
+  1400,
+  886
+ ],
+ "first-run-6-failed-zh": [
+  1400,
+  886
+ ],
+ "first-run-7-ready-zh": [
+  1400,
+  886
+ ],
+ "gpu-popup-zh": [
+  1400,
+  887
+ ],
+ "installer-1-language-zh": [
+  438,
+  228
+ ],
+ "installer-2-welcome-zh": [
+  751,
+  540
+ ],
+ "installer-3-license-zh": [
+  751,
+  540
+ ],
+ "installer-4-directory-zh": [
+  751,
+  540
+ ],
+ "installer-5-options-zh": [
+  751,
+  540
+ ],
+ "installer-6-installing-zh": [
+  751,
+  540
+ ],
+ "installer-7-finish-zh": [
+  751,
+  540
+ ],
+ "network-checks-zh": [
+  1400,
+  887
+ ],
+ "network-popup-zh": [
+  1400,
+  887
+ ],
+ "plugin-market-zh": [
+  1400,
+  887
+ ],
+ "settings-about-zh": [
+  1400,
+  887
+ ],
+ "settings-appearance-zh": [
+  1400,
+  887
+ ],
+ "settings-env-zh": [
+  1400,
+  887
+ ],
+ "settings-general-zh": [
+  1400,
+  887
+ ],
+ "settings-network-zh": [
+  1400,
+  887
+ ],
+ "settings-timezone-zh": [
+  1400,
+  887
+ ],
+ "user-menu-zh": [
+  1400,
+  887
+ ],
+ "workbench-zh": [
+  1400,
+  887
+ ]
+}

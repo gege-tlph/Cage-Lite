@@ -1,0 +1,79 @@
+title: Windows 安装教程：在虚拟机里运行 Claude Code 和 Claude Desktop
+nav: 安装
+description: 一步步安装 Cage lite：系统要求、开启 Windows 虚拟机监控程序平台、选普通安装包还是完整包，以及安装向导的每一页。
+---
+## 运行要求
+
+- x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11。普通 21H2、ARM64 和 32 位系统不支持。
+- BIOS/UEFI 开启 CPU 虚拟化，Windows 开启“Windows 虚拟机监控程序平台”（Windows Hypervisor Platform）。不需要 Hyper-V 管理工具、WSL 或 Docker。
+- 磁盘：环境的虚拟磁盘初始上限 24 GiB，按实际写入增长。
+- 自己的代理：Clash/Mihomo 订阅或配置，或 HTTP/SOCKS5 节点。
+
+开启 Windows Hypervisor Platform：在“启用或关闭 Windows 功能”里勾选后重启，或在管理员 PowerShell 里运行：
+
+```powershell
+DISM /Online /Enable-Feature /FeatureName:HypervisorPlatform /All
+```
+
+## 下载
+
+到 [Releases](https://github.com/gege-tlph/Claude-Cage/releases) 下载：
+
+| 文件 | 用途 |
+|---|---|
+| `Cage-X.Y.Z-windows-amd64-setup.exe` | 普通安装包，首次启动环境时在线下载系统镜像和软件包 |
+| `Cage-X.Y.Z-windows-amd64-full-setup.exe` | 完整包，已带首次安装要下载的文件，网络不好时用它 |
+| `SHA256SUMS` | 校验用 |
+| `cage-lite-signing.cer` | 发布者根证书，手动信任时用 |
+
+`-update.exe` 和 `patch-from` 文件只供应用内更新使用，不用下载。已经装好环境的，一般不需要完整包；从 0.3.2 或更早版本升级、补装显示组件下载慢的，可以用完整包覆盖安装，直接用包里带的文件（0.3.6 起）。
+
+## 安装步骤
+
+安装包是向导式的，按页往下点“下一步”即可。只装给当前 Windows 用户，不需要管理员权限，不会弹 UAC。下面的向导截图来自只含页面的演示包，页面、文字和默认选项与正式安装包一致；演示包不复制文件，所以“所需空间”显示 0，进度条也只是示意。
+
+**1. 安装语言**：选简体中文或 English，只影响安装向导，应用内语言以后可在设置里改。
+
+![安装语言](img:installer-1-language-zh)
+
+**2. 欢迎**：点“下一步”。
+
+![欢迎](img:installer-2-welcome-zh)
+
+**3. 许可协议**：阅读后点“我接受”。
+
+![许可协议](img:installer-3-license-zh)
+
+**4. 选择安装位置**：第一次安装时，如果 D: 是本地固定磁盘且能写入，默认装到 `D:\Cage`，否则装到 `%LOCALAPPDATA%\Programs\Cage`。已经装过的，沿用原来的位置。点“浏览”可以改到其他文件夹。
+
+![选择安装位置](img:installer-4-directory-zh)
+
+**5. 安装选项**：“添加桌面快捷方式”“添加到开始菜单”默认都勾选。如果 Windows 还没有信任发布者，会多一项“信任 Cage lite 发布者证书”，默认勾选，建议保持，Windows 弹出确认时选“是”。点“安装”开始。
+
+![安装选项](img:installer-5-options-zh)
+
+**6. 正在安装**：复制程序文件，并安装随附的 Microsoft WebView2 运行时，通常几十秒。
+
+![正在安装](img:installer-6-installing-zh)
+
+**7. 完成**：勾选“运行 Cage lite”可以直接打开；不勾则从开始菜单或桌面快捷方式打开。
+
+![完成](img:installer-7-finish-zh)
+
+完成后第一次打开 Cage lite，进入首次设置向导，见[首次启动与代理](../first-run/)。
+
+已经装了上游 Cage 的，直接覆盖安装，环境和数据都会保留。
+
+没有勾选信任证书，或用了静默安装的，可以手动导入证书：
+
+```powershell
+Import-Certificate -FilePath .\cage-lite-signing.cer -CertStoreLocation Cert:\CurrentUser\Root
+```
+
+不信任这个证书也能使用，但 Windows 会显示发布者未知，应用内更新也不能自动安装。
+
+## 数据放在哪
+
+配置、代理和环境数据默认在 `%USERPROFILE%\.claude-cage`，卸载应用不会删除。首次登录后，可以在初始化界面的存储位置里改到别的磁盘（选一个空的专用文件夹，要求本地 NTFS 磁盘）。
+
+下一步：[首次启动与代理](../first-run/)

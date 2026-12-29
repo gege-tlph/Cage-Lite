@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在 Windows 项目里使用 Claude Code：项目、终端和工作树</title>
+<meta name="description" content="把 Windows 项目文件夹打开给 Claude Code，新建 Claude 终端和独立工作树，在 PowerShell 里直接用 cage 命令，以及连接 SSH 主机。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/projects/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="在 Windows 项目里使用 Claude Code：项目、终端和工作树">
+<meta property="og:description" content="把 Windows 项目文件夹打开给 Claude Code，新建 Claude 终端和独立工作树，在 PowerShell 里直接用 cage 命令，以及连接 SSH 主机。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/projects/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"在 Windows 项目里使用 Claude Code：项目、终端和工作树","description":"把 Windows 项目文件夹打开给 Claude Code，新建 Claude 终端和独立工作树，在 PowerShell 里直接用 cage 命令，以及连接 SSH 主机。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/projects/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"项目与终端","item":"https://gege-tlph.github.io/Cage-Lite/guide/projects/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>在 Windows 项目里使用 Claude Code：项目、终端和工作树</h1><p><img src="../../assets/guide/workbench-zh.webp" width="1400" height="887" alt="工作台：终端与项目" loading="lazy"></p>
+<p><em>0.3.4 测试版，深色界面。终端里是环境看到的处理器型号、核数、AVX / AVX2 / AVX-512、内存和显卡设备。</em></p>
+<h2>打开项目</h2>
+<p>点侧栏“项目”标题旁的加号，选“添加本机项目…”，选 Windows 上的项目文件夹（快捷键 <code>Ctrl+O</code>）。<code>C:\Users\姓名\Projects\demo</code> 在环境里对应 <code>/c/Users/姓名/Projects/demo</code>。</p>
+<ul>
+<li>只有默认工作区、你明确打开的项目文件夹和下载暂存目录会共享进环境。</li>
+<li>共享的就是原文件：在环境里改或删，Windows 上的原文件同步变化，包括 Git 提交。</li>
+<li>所有项目共用同一个环境，项目之间没有隔离。</li>
+<li>不要把 Cage 的安装目录、私有配置或磁盘根目录当项目打开。</li>
+</ul>
+<p>0.3.4 起，共享项目里可以建符号链接，<code>npm</code>、<code>pnpm</code>、<code>uv</code>、<code>git</code> 都能用；<code>chmod +x</code> 的执行权限保存在 NTFS 扩展属性里，重开环境后仍有效。FAT32、exFAT 分区不保存执行权限。在 Windows 上备份共享项目时，用 <code>robocopy</code>、<code>xcopy /H</code> 或 PowerShell <code>Copy-Item</code>，zip 和 tar 打包会丢链接和执行权限。</p>
+<h2>新建终端</h2>
+<p>点项目右侧的终端图标：</p>
+<ul>
+<li><strong>新建 Claude 终端</strong>：在该项目目录里自动运行 <code>claude</code>。浮层里可以开“独立工作树”，Claude 在项目的 <code>.claude/worktrees/</code> 下新建 Git 工作树，改动不碰主工作区。还可以选择额度用尽后自动接续。</li>
+<li><strong>普通终端</strong>：一个普通的 shell，自己输命令。</li>
+</ul>
+<p>快捷键：<code>Ctrl+Shift+Enter</code> 新建终端，<code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+V</code> 复制和粘贴，<code>Ctrl+T</code> 新建网页，<code>Ctrl+L</code> 定位地址栏，<code>Ctrl+W</code> 关标签。</p>
+<p>侧栏“项目”标题的“终端”按钮里有“清除已结束的终端”和“停止全部终端”。</p>
+<h2>在 Windows 自己的终端里用</h2>
+<p>安装后，新开的 PowerShell 或命令提示符里可以直接用 <code>cage</code>（安装器把它加进了当前用户的 PATH）：</p>
+<pre><code class="language-powershell">cage login                 # 在环境的账号浏览器里登录 Claude
+cd C:\Users\姓名\Projects\demo
+cage claude                # 在当前文件夹里启动 Claude Code
+cage claude -c             # 继续当前文件夹最近的会话
+cage update --check        # 检查应用更新
+</code></pre>
+<p><code>cage claude</code> 用默认账号；给账号起了名字（如 <code>sarah</code>），可以用 <code>cage sarah &quot;概括这个项目&quot;</code> 只为这次调用选它。<code>cage agent capabilities</code> 列出能交给本机 Agent 调用的操作，说明见仓库里的 <a href="https://github.com/gege-tlph/Claude-Cage/blob/main/AGENT-USE.md">AGENT-USE.md</a>。</p>
+<h2>远程主机</h2>
+<p>侧栏的“SSH 主机”是个二级页面：点加号保存地址、SSH 用户和密钥，再点“连接此主机”。首次连接要核对主机指纹。Esc 返回上一页。</p>
+<p>下一步：<a href="../accounts/">Claude 账号</a></p>
+<p class="next"><a href="../accounts/">下一篇：Claude 账号</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/" aria-current="page">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

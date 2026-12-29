@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络与外网闸门：代理、DNS、UDP 和 11 项检查</title>
+<meta name="description" content="环境的流量怎么走代理、DNS 怎么解析、HTTP/3 和 UDP 什么时候可用，以及外网放行前的 11 项网络与隔离检查。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/network/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="网络与外网闸门：代理、DNS、UDP 和 11 项检查">
+<meta property="og:description" content="环境的流量怎么走代理、DNS 怎么解析、HTTP/3 和 UDP 什么时候可用，以及外网放行前的 11 项网络与隔离检查。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/network/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"网络与外网闸门：代理、DNS、UDP 和 11 项检查","description":"环境的流量怎么走代理、DNS 怎么解析、HTTP/3 和 UDP 什么时候可用，以及外网放行前的 11 项网络与隔离检查。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/network/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"网络与外网闸门","item":"https://gege-tlph.github.io/Cage-Lite/guide/network/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>网络与外网闸门：代理、DNS、UDP 和 11 项检查</h1><h2>出口规则</h2>
+<ul>
+<li>环境的公网出站以 IPv4 TCP 为主，连接在 Windows 侧的虚拟网卡出口交给 Mihomo。代理不可用时<strong>没有直连回退</strong>。</li>
+<li>DNS 经同一代理转为加密 DNS（DoH），不会回退到 Windows 的 DNS。</li>
+<li>IPv6、ICMP，以及到 Windows 本机和局域网的直连都被拦下。这些限制在虚拟机外执行，环境里的 <code>sudo</code> 关不掉。</li>
+<li>订阅下载默认经电脑本机网络直接下载；需要经节点下载时，在导入订阅时按提示选择。</li>
+</ul>
+<h2>UDP（0.3.4 起）</h2>
+<p>“设置 › 网络与代理 › 高级”里的“为支持的出口节点启用 UDP”，默认打开。</p>
+<ul>
+<li>外网放行前，先经当前线路探测；出口节点支持 UDP 才放行。</li>
+<li>数据报只从出口节点发出。中间节点支持、出口节点不支持时，直接丢弃，不会从中间节点发出。</li>
+<li>不支持时只有 TCP，浏览器自己回退到 TCP；打开后网页可以用 HTTP/3 和 QUIC。</li>
+<li>单独指定出口的账号，用自己出口的 UDP。</li>
+<li>环境里的 <code>ping</code> 由网关经出口连目标的 443 或 80 端口，收到回应后才应答，不再对任何地址都“通”。</li>
+</ul>
+<h2>外网闸门</h2>
+<p>底栏点网络状态能看到出口、Anthropic 连通性、时区、延迟和速度，再进“网络检查”看全部 11 项。开了底栏的“隐私打码”，出口 IP 显示为“IP 已隐藏”。</p>
+<p><img src="../../assets/guide/network-popup-zh.webp" width="1400" height="887" alt="底栏的网络弹窗" loading="lazy"></p>
+<p><img src="../../assets/guide/network-checks-zh.webp" width="1400" height="887" alt="网络与隔离检查" loading="lazy"></p>
+<p><em>0.3.4 测试版：11 项关键检查全部通过。</em></p>
+<p>环境启动后或换节点后，先关闭外网，做一轮网络与隔离检查（11 项：出站、DNS、UDP、IPv6、时区与语言、共享目录、管理接口、代理故障关闭、出口规则等），全部通过才放行。</p>
+<ul>
+<li>状态栏的盾牌：带对钩 = 已放行；警告色 = 外网关闭或检查没过；点开能看到每一项的结果和原因。</li>
+<li>检查期间和检查失败时，外网保持关闭，终端、共享文件和环境内的本地网页仍可用。</li>
+<li>手动暂停外网时写“外网已暂停”，和故障时的“外网已关闭”分开；点“恢复外网”重新检查后放行。保存设置、环境里重启都不会解除手动暂停（0.3.5 起）。</li>
+<li>第三方 IP 信誉只作参考，不参与判定。</li>
+<li>代理核心退出或不再响应时，自动重新应用当前节点，完整检查通过后才恢复外网。</li>
+<li>外网放行后，Cage lite 会经当前节点连一次 <code>api.anthropic.com</code> 的 TLS 握手（不发送请求），连不上会提示。</li>
+<li>环境里的加密 DNS 查不通时，盾牌变警告色并写“加密 DNS 不可用”，写出是哪个地址、怎么失败的。</li>
+</ul>
+<h2>局域网直连（可选）</h2>
+<p>“设置 › 网络与代理”里的“局域网直连”：填一个 <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code> 或 <code>192.168.0.0/16</code> 内的网段，外网放行期间环境可以用 TCP 直连其中的设备，不经代理。Windows 本机地址始终不开放，外网关闭时它也一起关闭。</p>
+<h2>Tailscale（可选）</h2>
+<p>在环境里登录 Tailscale 后，可以按你的 tailnet 权限连接设备，外层通信仍走代理。</p>
+<h2>时区与语言</h2>
+<p>“设置 › 时区与语言”默认跟随出口 IP 的时区和语言，也可以改成手动。</p>
+<p>下一步：<a href="../plugins/">插件</a></p>
+<p class="next"><a href="../plugins/">下一篇：插件</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/" aria-current="page">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

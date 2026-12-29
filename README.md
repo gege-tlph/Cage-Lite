@@ -10,9 +10,9 @@
 
 [![Release](https://img.shields.io/github/v/release/gege-tlph/Claude-Cage)](https://github.com/gege-tlph/Claude-Cage/releases/latest)
 
-**[下载最新版](https://github.com/gege-tlph/Claude-Cage/releases/latest) · [介绍页](https://gege-tlph.github.io/Cage-Lite/) · [使用教程](https://github.com/gege-tlph/Claude-Cage/wiki) · [源代码](https://github.com/gege-tlph/Claude-Cage) · [反馈问题](https://github.com/gege-tlph/Claude-Cage/issues)**
+**[下载最新版](https://github.com/gege-tlph/Claude-Cage/releases/latest) · [介绍页](https://gege-tlph.github.io/Cage-Lite/) · [使用教程](https://gege-tlph.github.io/Cage-Lite/guide/) · [源代码](https://github.com/gege-tlph/Claude-Cage) · [反馈问题](https://github.com/gege-tlph/Claude-Cage/issues)**
 
-![Cage lite 工作台](assets/workbench-zh.png)
+![Cage lite 工作台](assets/workbench-zh.webp)
 
 ## 主要功能
 

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/en: change the text there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to run Claude Code isolated on Windows: native, WSL 2, Docker or a virtual machine</title>
+<meta name="description" content="Claude Code can run natively on Windows, in WSL 2, in a Docker dev container or in a virtual machine. This guide compares what each one keeps out, what it does not, and who it suits.">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="x-default" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to run Claude Code isolated on Windows: native, WSL 2, Docker or a virtual machine">
+<meta property="og:description" content="Claude Code can run natively on Windows, in WSL 2, in a Docker dev container or in a virtual machine. This guide compares what each one keeps out, what it does not, and who it suits.">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to run Claude Code isolated on Windows: native, WSL 2, Docker or a virtual machine","description":"Claude Code can run natively on Windows, in WSL 2, in a Docker dev container or in a virtual machine. This guide compares what each one keeps out, what it does not, and who it suits.","inLanguage":"en","url":"https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-en.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gege-tlph.github.io/Cage-Lite/en/"},{"@type":"ListItem","position":2,"name":"Ways to isolate Claude Code on Windows","item":"https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../#install">Download</a><a href="https://github.com/gege-tlph/Claude-Cage">Source</a><a class="lang" href="../../../guide/claude-code-windows-isolation/" hreflang="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs alone"><article><h1>How to run Claude Code isolated on Windows: native, WSL 2, Docker or a virtual machine</h1><p>Claude Code runs commands, installs software and edits files on your computer. By default its commands can change any file you can edit and connect to any server you can reach (<a href="https://code.claude.com/docs/en/sandboxing">official documentation</a>). If that makes you uneasy, give it a boundary.</p>
+<p>On Windows there are four common ways to do that.</p>
+<h2>The short answer</h2>
+<ul>
+<li><strong>You want to get going and will read each command before approving it</strong>: a native install is enough.</li>
+<li><strong>You already use a Linux toolchain and only need Claude Code in the terminal</strong>: WSL 2 with Claude Code&#39;s own sandbox turned on.</li>
+<li><strong>Your team needs one shared setup and the project already uses Docker</strong>: a dev container.</li>
+<li><strong>You also want Claude Desktop and a browser, away from the rest of your PC</strong>: a virtual machine, such as Cage lite.</li>
+</ul>
+<h2>Side by side</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Native Windows</th>
+<th>WSL 2 + sandbox</th>
+<th>Docker dev container</th>
+<th>Cage lite (virtual machine)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Files it can read by default</td>
+<td>Everything you can</td>
+<td>Most files, including your C: drive at <code>/mnt/c</code></td>
+<td>The project mounted into the container</td>
+<td>The default workspace, projects you open and the download staging folder</td>
+</tr>
+<tr>
+<td>Files it can write by default</td>
+<td>Everything you can</td>
+<td>Limited for sandboxed commands</td>
+<td>The container and the mounted project</td>
+<td>The environment and the shared folders</td>
+</tr>
+<tr>
+<td>Network control</td>
+<td>None built in</td>
+<td>Can ask before reaching a site you have not allowed</td>
+<td>You configure firewall rules</td>
+<td>Opens after 11 checks, closes when the proxy drops</td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td>Windows app, not isolated</td>
+<td>Not included</td>
+<td>Not included</td>
+<td>Included, runs inside the environment</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Your own</td>
+<td>Your own</td>
+<td>You set it up</td>
+<td>Built in</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>Almost none</td>
+<td>Enable WSL 2 and install two packages</td>
+<td>Docker and a configuration file</td>
+<td>An installer and your own proxy</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Least</td>
+<td>Little</td>
+<td>Moderate</td>
+<td>Most: a complete virtual machine</td>
+</tr>
+</tbody></table></div>
+<h2>Native install</h2>
+<p>The simplest option: run the official install command in PowerShell. The official documentation says that <a href="https://code.claude.com/docs/en/setup#set-up-on-windows">command sandboxing is not supported on native Windows</a>, so your main safeguard is approving commands one by one.</p>
+<p>It suits small changes and people who really do read each command.</p>
+<h2>WSL 2 with the built-in sandbox</h2>
+<p>Claude Code&#39;s Bash sandbox supports macOS, Linux and WSL 2. Once it is on, commands are limited in where they can write and connect.</p>
+<p>Two things to know:</p>
+<ul>
+<li>By default, sandboxed commands can <strong>still read most of your files</strong>, including many credentials. You have to deny those paths yourself.</li>
+<li>The sandbox covers shell commands. When Claude reads or edits files with its built-in tools, permission settings apply instead.</li>
+</ul>
+<h2>Docker dev containers</h2>
+<p>Claude Code is installed in a container, its commands run there, and your project folder is mounted into it. The setup lives in a configuration file, so everyone on the team gets the same one.</p>
+<p>The official documentation also warns that, with permission prompts skipped, a malicious project can still take credentials from inside the container. Use it with repositories you trust.</p>
+<h2>A virtual machine: how Cage lite does it</h2>
+<p><a href="../../">Cage lite</a> runs a Debian virtual machine on Windows with Claude Code, Claude Desktop and a browser inside it, shown directly in a Windows window. You do not install an operating system or configure its network yourself, and you need neither WSL nor Docker.</p>
+<p>It adds two boundaries:</p>
+<ul>
+<li><strong>Files</strong>: a folder you have not opened does not exist inside the environment.</li>
+<li><strong>Network</strong>: the limits are enforced outside the virtual machine, so programs inside cannot turn them off, even with <code>sudo</code>.</li>
+</ul>
+<p>The costs are real too:</p>
+<ul>
+<li>It uses more memory and disk than the other three. The environment&#39;s virtual disk starts with a 24 GiB limit.</li>
+<li>You need your own proxy. Without one, the environment cannot go online.</li>
+<li>All projects share one environment and are not isolated from each other.</li>
+<li>It is a community project for Windows only, not an Anthropic product.</li>
+</ul>
+<h2>Worth doing whichever you choose</h2>
+<ol>
+<li><strong>Keep projects in Git and commit often.</strong> Shared folders hold your original files, so a deletion is a real deletion.</li>
+<li><strong>Do not hand over your whole user folder or a drive root.</strong> Open only the project you are working on.</li>
+<li><strong>Keep production secrets out of project folders.</strong> If Claude can read the project, it can read them.</li>
+<li><strong>Look at unfamiliar repositories before running them.</strong> Isolation limits the damage; it does not make malicious code safe.</li>
+</ol>
+<p>To try the virtual machine, <a href="../../#install">download Cage lite</a>.</p>
+</article></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>Give Claude a room of its own.</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Download Cage lite free</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">All versions</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">Report a problem</a><a href="../../guide/claude-code-windows-isolation/">Ways to isolate Claude Code</a><a href="../../../guide/">Guide (Chinese)</a><a href="https://github.com/gege-tlph/Claude-Cage">Source code</a></div><p>Cage lite is an independent community project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</p><p>Released under the MIT license. Bundled components keep their own licenses.</p></div></footer>
+<script src="../../../assets/latest.js" defer></script>
+</body>
+</html>

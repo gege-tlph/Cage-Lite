@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理多个 Claude 账号：登录、额度和网络出口</title>
+<meta name="description" content="在 Cage lite 里添加 Claude 账号，查看五小时和七天额度，为每个账号单独指定网络出口。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/accounts/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="管理多个 Claude 账号：登录、额度和网络出口">
+<meta property="og:description" content="在 Cage lite 里添加 Claude 账号，查看五小时和七天额度，为每个账号单独指定网络出口。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/accounts/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"管理多个 Claude 账号：登录、额度和网络出口","description":"在 Cage lite 里添加 Claude 账号，查看五小时和七天额度，为每个账号单独指定网络出口。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/accounts/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"Claude 账号","item":"https://gege-tlph.github.io/Cage-Lite/guide/accounts/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>管理多个 Claude 账号：登录、额度和网络出口</h1><p>环境里的 Claude 登录要在环境里单独完成，Windows 上已有的 Claude 登录不会导入。</p>
+<h2>添加账号</h2>
+<ol>
+<li>启动环境，打开“设置 › Claude 账号”（或侧栏的账号管理）。</li>
+<li>点“添加账号”，需要的话先选这个账号用的出口。</li>
+<li>点“开始授权”。每个账号都在<strong>自己的账号浏览器</strong>里登录，不用先建 Desktop。完成后，卡片显示 Code 和 Desktop 的授权状态。</li>
+</ol>
+<p>中途取消，卡片会留着，点“撤销添加”可以清掉。登录到列表里已有的账号时，新卡片标“账号已在列表中”，不会合并。</p>
+<h2>分配与额度</h2>
+<ul>
+<li>打开卡片上的“参与自动分配”，调度器就会用这个账号。分配方式有“均衡分配”和“顺序优先”。</li>
+<li>新建 Claude 终端时，可以按分配方式选账号，也可以手动指定。</li>
+<li>账号页会查询五小时和七天的额度。分配方式菜单里的“仅手动查询额度”打开后，只在点“检查状态”时才查。</li>
+<li>已有会话要换账号续上，必须明确授权，并且原任务可以安全停止；也可以预先允许额度用尽后自动接续。</li>
+</ul>
+<h2>账号出口</h2>
+<p>每个账号可以单独指定出口（以及前置）。设了出口的账号，它的终端、Claude Code、Desktop 和账号浏览器都走这个出口，出口检查不通过时浏览器不会打开，也不会改走别的出口。在卡片“设置”里换出口，该账号的浏览器和 Desktop 会先关闭。</p>
+<h2>登录身份变了</h2>
+<p>在账号自己的目录里登录成另一个账号时，卡片显示“登录身份已改变”和“更换绑定账号”，不会另建一张卡片。</p>
+<p>下一步：<a href="../browser-desktop/">浏览器与 Claude Desktop</a></p>
+<p class="next"><a href="../browser-desktop/">下一篇：浏览器与 Claude Desktop</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/" aria-current="page">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

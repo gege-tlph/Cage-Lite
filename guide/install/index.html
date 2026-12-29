@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows 安装教程：在虚拟机里运行 Claude Code 和 Claude Desktop</title>
+<meta name="description" content="一步步安装 Cage lite：系统要求、开启 Windows 虚拟机监控程序平台、选普通安装包还是完整包，以及安装向导的每一页。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/install/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Windows 安装教程：在虚拟机里运行 Claude Code 和 Claude Desktop">
+<meta property="og:description" content="一步步安装 Cage lite：系统要求、开启 Windows 虚拟机监控程序平台、选普通安装包还是完整包，以及安装向导的每一页。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/install/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Windows 安装教程：在虚拟机里运行 Claude Code 和 Claude Desktop","description":"一步步安装 Cage lite：系统要求、开启 Windows 虚拟机监控程序平台、选普通安装包还是完整包，以及安装向导的每一页。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/install/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"安装","item":"https://gege-tlph.github.io/Cage-Lite/guide/install/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>Windows 安装教程：在虚拟机里运行 Claude Code 和 Claude Desktop</h1><h2>运行要求</h2>
+<ul>
+<li>x64 的 Windows 10 22H2、Windows 10 企业版 / IoT 企业版 LTSC 2021，或 Windows 11。普通 21H2、ARM64 和 32 位系统不支持。</li>
+<li>BIOS/UEFI 开启 CPU 虚拟化，Windows 开启“Windows 虚拟机监控程序平台”（Windows Hypervisor Platform）。不需要 Hyper-V 管理工具、WSL 或 Docker。</li>
+<li>磁盘：环境的虚拟磁盘初始上限 24 GiB，按实际写入增长。</li>
+<li>自己的代理：Clash/Mihomo 订阅或配置，或 HTTP/SOCKS5 节点。</li>
+</ul>
+<p>开启 Windows Hypervisor Platform：在“启用或关闭 Windows 功能”里勾选后重启，或在管理员 PowerShell 里运行：</p>
+<pre><code class="language-powershell">DISM /Online /Enable-Feature /FeatureName:HypervisorPlatform /All
+</code></pre>
+<h2>下载</h2>
+<p>到 <a href="https://github.com/gege-tlph/Claude-Cage/releases">Releases</a> 下载：</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Cage-X.Y.Z-windows-amd64-setup.exe</code></td>
+<td>普通安装包，首次启动环境时在线下载系统镜像和软件包</td>
+</tr>
+<tr>
+<td><code>Cage-X.Y.Z-windows-amd64-full-setup.exe</code></td>
+<td>完整包，已带首次安装要下载的文件，网络不好时用它</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS</code></td>
+<td>校验用</td>
+</tr>
+<tr>
+<td><code>cage-lite-signing.cer</code></td>
+<td>发布者根证书，手动信任时用</td>
+</tr>
+</tbody></table></div>
+<p><code>-update.exe</code> 和 <code>patch-from</code> 文件只供应用内更新使用，不用下载。已经装好环境的，一般不需要完整包；从 0.3.2 或更早版本升级、补装显示组件下载慢的，可以用完整包覆盖安装，直接用包里带的文件（0.3.6 起）。</p>
+<h2>安装步骤</h2>
+<p>安装包是向导式的，按页往下点“下一步”即可。只装给当前 Windows 用户，不需要管理员权限，不会弹 UAC。下面的向导截图来自只含页面的演示包，页面、文字和默认选项与正式安装包一致；演示包不复制文件，所以“所需空间”显示 0，进度条也只是示意。</p>
+<p><strong>1. 安装语言</strong>：选简体中文或 English，只影响安装向导，应用内语言以后可在设置里改。</p>
+<p><img src="../../assets/guide/installer-1-language-zh.webp" width="438" height="228" alt="安装语言" loading="lazy"></p>
+<p><strong>2. 欢迎</strong>：点“下一步”。</p>
+<p><img src="../../assets/guide/installer-2-welcome-zh.webp" width="751" height="540" alt="欢迎" loading="lazy"></p>
+<p><strong>3. 许可协议</strong>：阅读后点“我接受”。</p>
+<p><img src="../../assets/guide/installer-3-license-zh.webp" width="751" height="540" alt="许可协议" loading="lazy"></p>
+<p><strong>4. 选择安装位置</strong>：第一次安装时，如果 D: 是本地固定磁盘且能写入，默认装到 <code>D:\Cage</code>，否则装到 <code>%LOCALAPPDATA%\Programs\Cage</code>。已经装过的，沿用原来的位置。点“浏览”可以改到其他文件夹。</p>
+<p><img src="../../assets/guide/installer-4-directory-zh.webp" width="751" height="540" alt="选择安装位置" loading="lazy"></p>
+<p><strong>5. 安装选项</strong>：“添加桌面快捷方式”“添加到开始菜单”默认都勾选。如果 Windows 还没有信任发布者，会多一项“信任 Cage lite 发布者证书”，默认勾选，建议保持，Windows 弹出确认时选“是”。点“安装”开始。</p>
+<p><img src="../../assets/guide/installer-5-options-zh.webp" width="751" height="540" alt="安装选项" loading="lazy"></p>
+<p><strong>6. 正在安装</strong>：复制程序文件，并安装随附的 Microsoft WebView2 运行时，通常几十秒。</p>
+<p><img src="../../assets/guide/installer-6-installing-zh.webp" width="751" height="540" alt="正在安装" loading="lazy"></p>
+<p><strong>7. 完成</strong>：勾选“运行 Cage lite”可以直接打开；不勾则从开始菜单或桌面快捷方式打开。</p>
+<p><img src="../../assets/guide/installer-7-finish-zh.webp" width="751" height="540" alt="完成" loading="lazy"></p>
+<p>完成后第一次打开 Cage lite，进入首次设置向导，见<a href="../first-run/">首次启动与代理</a>。</p>
+<p>已经装了上游 Cage 的，直接覆盖安装，环境和数据都会保留。</p>
+<p>没有勾选信任证书，或用了静默安装的，可以手动导入证书：</p>
+<pre><code class="language-powershell">Import-Certificate -FilePath .\cage-lite-signing.cer -CertStoreLocation Cert:\CurrentUser\Root
+</code></pre>
+<p>不信任这个证书也能使用，但 Windows 会显示发布者未知，应用内更新也不能自动安装。</p>
+<h2>数据放在哪</h2>
+<p>配置、代理和环境数据默认在 <code>%USERPROFILE%\.claude-cage</code>，卸载应用不会删除。首次登录后，可以在初始化界面的存储位置里改到别的磁盘（选一个空的专用文件夹，要求本地 NTFS 磁盘）。</p>
+<p>下一步：<a href="../first-run/">首次启动与代理</a></p>
+<p class="next"><a href="../first-run/">下一篇：首次启动与代理</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/" aria-current="page">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

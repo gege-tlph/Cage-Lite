@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gege-tlph.github.io/Cage-Lite/</loc></url>
-  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/install/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/first-run/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/projects/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/accounts/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/browser-desktop/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/network/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/plugins/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/settings/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/faq/</loc></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/</loc><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/</loc></url>
 </urlset>

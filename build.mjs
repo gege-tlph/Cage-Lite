@@ -1,5 +1,8 @@
-// Writes index.html (Chinese) and en/index.html (English) from one template: node build.mjs
-import { writeFileSync } from 'node:fs'
+// Writes the whole site: node build.mjs
+// The home pages come from the texts below, the guides from content/<language>/*.md.
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { marked } from 'marked'
 
 const site = 'https://gege-tlph.github.io/Cage-Lite/'
 const fork = 'https://github.com/gege-tlph/Claude-Cage'
@@ -13,11 +16,11 @@ const pages = {
     lang: 'zh-CN', file: 'index.html', root: '', url: site, other: 'en/', otherLang: 'en', otherName: 'English',
     title: 'Cage lite：在 Windows 上隔离运行 Claude Code 和 Claude Desktop',
     description: 'Cage lite 是免费开源的 Windows 软件，把 Claude Code、Claude Desktop 和浏览器放进一台隔离的虚拟机里运行，只共享你打开的文件夹。显卡加速，联网先检查再放行，不需要 WSL 或 Docker。',
-    nav: [['#room', '隔离'], ['#power', '性能'], ['#install', '安装'], ['#faq', '常见问题'], [fork + '/wiki', '教程'], [fork, '源码']],
+    nav: [['#room', '隔离'], ['#power', '性能'], ['#install', '安装'], ['#faq', '常见问题'], ['guide/', '教程'], [fork, '源码']],
     kind: 'Claude Code 和 Claude Desktop 的 Windows 隔离环境',
     h1: ['放手交给 <span class="nb">Claude。</span>', '电脑还是你的。'],
     lead: 'Cage lite 让 Claude Code、Claude Desktop 和浏览器住进一台独立的虚拟机。它们在里面大展身手，你的 Windows 清清静静。',
-    get: '免费下载', guide: '看使用教程', guideUrl: fork + '/wiki',
+    get: '免费下载', guide: '看使用教程', guideUrl: 'guide/install/',
     needs: 'Windows 10 22H2 或 Windows 11，x64',
     shotAlt: 'Cage lite 的工作台：左侧是浏览器、Claude Desktop、账号、插件和项目，右侧是环境里的终端',
     story: '让 AI 替你敲命令、装软件、改代码，是真的快。让它在你的整台电脑里随便走，是真的慌。所以，我们给了 Claude 一台自己的电脑。',
@@ -50,16 +53,17 @@ const pages = {
       ['需要先装 WSL、Docker 或 Hyper-V 吗？', '不需要 WSL、Docker 和 Hyper-V 管理工具，只要开启「Windows 虚拟机监控程序平台」。'],
       ['隔离是万能的吗？', '不是。共享给它的文件夹可以被修改和删除，同一环境里的项目之间也没有隔离。虚拟机或浏览器自身的漏洞、你在 Windows 上运行项目里的脚本，也不在这层隔离的防护范围内。'],
       ['下载或安装很慢怎么办？', '用完整包安装，首次安装要下载的系统镜像、软件包和开发工具都在里面。'],
+      ['和 WSL 2、Docker 比，有什么不同？', 'Cage lite 是一台完整的虚拟机，Claude Desktop 和浏览器也在里面，没打开的文件夹环境里看不到。占用也更多。详细对比见<a href="guide/claude-code-windows-isolation/">几种隔离方案怎么选</a>。'],
       ['有 Mac 版或 Linux 版吗？', 'Cage lite 目前只发布 Windows 版。']]],
     end: ['房间收拾好了。<br>请 Claude 进来吧。', '免费。开源。现在就能用。'],
-    foot: [['全部版本', fork + '/releases'], ['反馈问题', fork + '/issues'], ['使用教程', fork + '/wiki'], ['源代码', fork]],
+    foot: [['全部版本', fork + '/releases'], ['反馈问题', fork + '/issues'], ['使用教程', 'guide/'], ['源代码', fork]],
     legal: ['Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。', '以 MIT 许可发布，随附组件保留各自的许可。'],
   },
   en: {
     lang: 'en', file: 'en/index.html', root: '../', url: site + 'en/', other: '../', otherLang: 'zh-CN', otherName: '简体中文',
     title: 'Cage lite: run Claude Code and Claude Desktop isolated on Windows',
     description: 'Cage lite is free, open-source Windows software that runs Claude Code, Claude Desktop and a browser inside an isolated virtual machine and shares only the folders you open. GPU accelerated, checked before it goes online, no WSL or Docker needed.',
-    nav: [['#room', 'Isolation'], ['#power', 'Performance'], ['#install', 'Install'], ['#faq', 'Questions'], [fork, 'Source']],
+    nav: [['#room', 'Isolation'], ['#power', 'Performance'], ['guide/claude-code-windows-isolation/', 'Compare'], ['#install', 'Install'], ['#faq', 'Questions'], [fork, 'Source']],
     kind: 'An isolated home for Claude Code and Claude Desktop on Windows',
     h1: ['Let Claude loose.', 'Keep your PC yours.'],
     lead: 'Cage lite gives Claude Code, Claude Desktop and a browser a virtual machine of their own. They get room to work. Your Windows gets some peace.',
@@ -96,9 +100,10 @@ const pages = {
       ['Do I need WSL, Docker or Hyper-V?', 'You do not need WSL, Docker or the Hyper-V management tools. Only Windows Hypervisor Platform has to be turned on.'],
       ['Does isolation cover everything?', 'No. Folders you share can be changed and deleted, and projects in the same environment are not isolated from each other. Flaws in the virtual machine or browser, and project scripts you run on Windows yourself, are outside what this isolation can protect against.'],
       ['What if downloads are slow?', 'Use the full package. It holds the system image, packages and developer tools that the first setup would otherwise download.'],
+      ['How is this different from WSL 2 or Docker?', 'Cage lite is a complete virtual machine with Claude Desktop and a browser inside, and folders you have not opened are not there at all. It also uses more resources. See <a href="guide/claude-code-windows-isolation/">how the options compare</a>.'],
       ['Is there a Mac or Linux version?', 'Cage lite is released for Windows only.']]],
     end: ['The room is ready.<br>Let Claude in.', 'Free. Open source. Ready today.'],
-    foot: [['All versions', fork + '/releases'], ['Report a problem', fork + '/issues'], ['Guide (Chinese)', fork + '/wiki'], ['Source code', fork]],
+    foot: [['All versions', fork + '/releases'], ['Report a problem', fork + '/issues'], ['Ways to isolate Claude Code', 'guide/claude-code-windows-isolation/'], ['Guide (Chinese)', '../guide/'], ['Source code', fork]],
     legal: ['Cage lite is an independent community project and is not affiliated with Anthropic. Claude is a trademark of Anthropic.', 'Released under the MIT license. Bundled components keep their own licenses.'],
   },
 }
@@ -106,9 +111,33 @@ const pages = {
 const ps = list => list.map(t => `<p>${t}</p>`).join('')
 const folder = name => `<button type="button" class="folder"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h18l6 7h28a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="front" d="M2 17h60v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>${name}</button>`
 
+const langIcon = (href, lang, name) => `<a class="lang" href="${href}" hreflang="${lang}" lang="${lang}" title="${name}" aria-label="${name}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a>`
+const plain = html => html.replace(/<[^>]+>/g, '')
+const attr = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const head = ({ key, a, root, title, description, url, alternates, data, article }) => `<title>${attr(title)}</title>
+<meta name="description" content="${attr(description)}">
+<link rel="canonical" href="${url}">
+${Object.entries(alternates).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join('\n')}
+${alternates.en ? `<link rel="alternate" hreflang="x-default" href="${alternates.en}">\n` : ''}<link rel="icon" href="${root}favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="${a}icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="${article ? 'article' : 'website'}">
+<meta property="og:locale" content="${key === 'zh' ? 'zh_CN' : 'en_US'}">
+<meta property="og:title" content="${attr(title)}">
+<meta property="og:description" content="${attr(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site}assets/card-${key}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="${a}style.css">
+<script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}
+</script>`
+
 const page = (key, t) => {
   const a = t.root + 'assets/'
-  const pic = (name, alt, more = '') => `<img src="${a}${name}-${key}.png" width="1994" height="1263" alt="${alt}"${more}>`
+  const pic = (name, alt, more = '') => `<img src="${a}${name}-${key}.webp" width="1994" height="1263" alt="${alt}"${more}>`
   const get = `<a class="btn main" data-asset="windows-amd64-setup.exe" href="${latest}">${t.get}</a>`
   return `<!DOCTYPE html>
 <!-- Written by build.mjs: change the text there. -->
@@ -116,27 +145,16 @@ const page = (key, t) => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${t.title}</title>
-<meta name="description" content="${t.description}">
-<link rel="canonical" href="${t.url}">
-<link rel="alternate" hreflang="zh-CN" href="${site}">
-<link rel="alternate" hreflang="en" href="${site}en/">
-<link rel="icon" href="${t.root}favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="${a}icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${t.title}">
-<meta property="og:description" content="${t.description}">
-<meta property="og:url" content="${t.url}">
-<meta property="og:image" content="${site}assets/workbench-${key}.png">
-<link rel="stylesheet" href="${a}style.css">
-<script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Cage lite', operatingSystem: 'Windows 10 22H2, Windows 11', applicationCategory: 'DeveloperApplication', url: t.url, downloadUrl: latest, license: 'https://opensource.org/license/mit', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } })}
-</script>
+${head({ ...t, key, a, alternates: { 'zh-CN': site, en: site + 'en/' }, data: [
+    { '@type': 'WebSite', name: 'Cage lite', url: site, inLanguage: ['zh-CN', 'en'] },
+    { '@type': 'SoftwareApplication', name: 'Cage lite', description: t.description, operatingSystem: 'Windows 10 22H2, Windows 11', applicationCategory: 'DeveloperApplication', url: t.url, image: site + `assets/card-${key}.png`, screenshot: site + `assets/workbench-${key}.webp`, downloadUrl: latest, sameAs: [fork, 'https://github.com/gege-tlph/Cage-Lite'], license: 'https://opensource.org/license/mit', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: t.faq[1].map(([q, text]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(text) } })) },
+  ] })}
 </head>
 <body>
 <div class="bars" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
 <header class="band hero"><div class="in">
-<nav><a class="brand" href="./"><img src="${a}icon.png" alt="" width="44" height="44">Cage lite</a>${t.nav.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}<a class="lang" href="${t.other}" hreflang="${t.otherLang}" lang="${t.otherLang}" title="${t.otherName}" aria-label="${t.otherName}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav>
+<nav><a class="brand" href="./"><img src="${a}icon.png" alt="" width="44" height="44">Cage lite</a>${t.nav.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}${langIcon(t.other, t.otherLang, t.otherName)}</nav>
 <p class="kind">${t.kind}</p>
 <h1>${t.h1.join('<br>')}</h1>
 <p class="lead">${t.lead}</p>
@@ -181,4 +199,80 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 `
 }
 
-for (const [key, t] of Object.entries(pages)) writeFileSync(new URL(t.file, import.meta.url), page(key, t))
+// Guides
+const images = JSON.parse(readFileSync(new URL('content/images.json', import.meta.url)))
+const order = ['install', 'first-run', 'projects', 'accounts', 'browser-desktop', 'network', 'plugins', 'settings', 'faq', 'claude-code-windows-isolation']
+const words = {
+  zh: { home: '首页', guides: '使用教程', next: '下一篇', get: '免费下载 Cage lite', pitch: '让 Claude 住进自己的房间。', all: '从安装到第一个项目，按顺序看就行。', listTitle: 'Cage lite 使用教程：在 Windows 上隔离运行 Claude Code', listText: 'Cage lite 中文教程：安装、首次启动、代理、项目与终端、Claude 账号、Claude Desktop、插件、更新和常见问题。' },
+  en: { home: 'Home', guides: 'Guides', next: 'Next', get: 'Download Cage lite free', pitch: 'Give Claude a room of its own.' },
+}
+const read = (key, slug) => {
+  const [top, ...rest] = readFileSync(new URL(`content/${key}/${slug}.md`, import.meta.url), 'utf8').split('\n---\n')
+  return { slug, body: rest.join('\n---\n'), ...Object.fromEntries(top.split('\n').map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()])) }
+}
+const guides = Object.fromEntries(['zh', 'en'].map(key => [key, readdirSync(new URL(`content/${key}/`, import.meta.url)).map(f => f.replace('.md', '')).sort((x, y) => order.indexOf(x) - order.indexOf(y)).map(slug => read(key, slug))]))
+const guideUrl = (key, slug = '') => `${pages[key].url}guide/${slug && slug + '/'}`
+const updated = file => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: new URL('.', import.meta.url), encoding: 'utf8' }).trim() } catch { return '' } }
+
+const render = (guide, a) => marked.parse(guide.body, { gfm: true })
+  .replace(/<img src="img:([\w-]+)" alt="([^"]*)">/g, (_, name, alt) => `<img src="${a}guide/${name}.webp" width="${images[name][0]}" height="${images[name][1]}" alt="${alt}" loading="lazy">`)
+  .replace(/<table>/g, '<div class="wide"><table>').replace(/<\/table>/g, '</table></div>')
+
+const shell = (key, up, { title, description, url, alternates, data, main, slug }) => {
+  const t = pages[key], w = words[key], a = '../'.repeat(up + (key === 'en' ? 1 : 0)) + 'assets/', home = '../'.repeat(up), twin = slug && guides[key === 'zh' ? 'en' : 'zh'].some(g => g.slug === slug)
+  const other = key === 'zh' ? home + 'en/' + (twin ? `guide/${slug}/` : '') : '../'.repeat(up + 1) + (twin ? `guide/${slug}/` : '')
+  return `<!DOCTYPE html>
+<!-- Written by build.mjs from content/${key}: change the text there. -->
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${head({ key, a, root: a.replace('assets/', ''), title, description, url, alternates, data, article: Boolean(slug) })}
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="${home}"><img src="${a}icon.png" alt="" width="44" height="44">Cage lite</a>${key === 'zh' ? `<a href="${home}guide/">教程</a><a href="${home}#install">下载</a>` : `<a href="${home}#install">Download</a>`}<a href="${fork}">${key === 'zh' ? '源码' : 'Source'}</a>${langIcon(other, t.otherLang, t.otherName)}</nav></div></header>
+<main class="band"><div class="in">${main}</div></main>
+<aside class="band end small"><div class="in">${crab('host', '#fffdf8')}<h2>${w.pitch}</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="${latest}">${w.get}</a></div></div></aside>
+<footer><div class="in"><div class="links">${t.foot.map(([n, href]) => `<a href="${href.startsWith('http') ? href : home + href}">${n}</a>`).join('')}</div>${ps(t.legal)}</div></footer>
+<script src="${a}latest.js" defer></script>
+</body>
+</html>
+`
+}
+const crumbs = (key, last) => ({ '@type': 'BreadcrumbList', itemListElement: [[words[key].home, pages[key].url], ...(key === 'zh' ? [[words.zh.guides, guideUrl('zh')]] : []), ...(last ? [last] : [])].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })
+
+const out = [] // [file, html, url, alternates, source file for the date]
+for (const [key, t] of Object.entries(pages)) out.push([t.file, page(key, t), t.url, { 'zh-CN': site, en: site + 'en/' }, 'build.mjs'])
+for (const key of ['zh', 'en']) guides[key].forEach((g, i) => {
+  const url = guideUrl(key, g.slug), w = words[key], next = guides[key][i + 1], source = `content/${key}/${g.slug}.md`
+  const both = ['zh', 'en'].every(k => guides[k].some(x => x.slug === g.slug)), alternates = both ? { 'zh-CN': guideUrl('zh', g.slug), en: guideUrl('en', g.slug) } : {}
+  const a = key === 'zh' ? '../../assets/' : '../../../assets/'
+  const side = key === 'zh' ? `<nav class="side" aria-label="${w.guides}"><a href="../">${w.guides}</a><ol>${guides.zh.map(x => `<li><a href="../${x.slug}/"${x === g ? ' aria-current="page"' : ''}>${x.nav}</a></li>`).join('')}</ol></nav>` : ''
+  const main = `<div class="${side ? 'docs' : 'docs alone'}"><article><h1>${g.title}</h1>${render(g, a)}${next ? `<p class="next"><a href="../${next.slug}/">${w.next}：${next.nav}</a></p>` : ''}</article>${side}</div>`
+  const data = [{ '@type': 'TechArticle', headline: g.title, description: g.description, inLanguage: pages[key].lang, url, image: `${site}assets/card-${key}.png`, author: { '@type': 'Organization', name: 'Cage lite', url: site }, ...(updated(source) && { dateModified: updated(source) }) }, crumbs(key, [g.nav, url])]
+  out.push([`${key === 'en' ? 'en/' : ''}guide/${g.slug}/index.html`, shell(key, 2, { title: g.title, description: g.description, url, alternates, data, main, slug: g.slug }), url, alternates, source])
+})
+out.push(['guide/index.html', shell('zh', 1, { title: words.zh.listTitle, description: words.zh.listText, url: guideUrl('zh'), alternates: {}, data: [crumbs('zh')], main: `<div class="contents"><h1>${words.zh.guides}</h1><p class="lead">${words.zh.all}</p><ol>${guides.zh.map(g => `<li><a href="${g.slug}/">${g.nav}</a><p>${g.description}</p></li>`).join('')}</ol></div>` }), guideUrl('zh'), {}, 'content/zh'])
+
+for (const [file, html] of out) { const to = new URL(file, import.meta.url); mkdirSync(new URL('.', to), { recursive: true }); writeFileSync(to, html) }
+writeFileSync(new URL('sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${out.map(([, , url, alternates, source]) => `  <url><loc>${url}</loc>${updated(source) && `<lastmod>${updated(source)}</lastmod>`}${Object.entries(alternates).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join('')}</url>`).join('\n')}
+</urlset>
+`)
+writeFileSync(new URL('404.html', import.meta.url), `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>页面不存在 · Cage lite</title>
+<link rel="icon" href="/Cage-Lite/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/Cage-Lite/assets/style.css">
+</head>
+<body>
+<main class="band end lost"><div class="in">${crab('host', '#fffdf8')}<h1>这间房是空的。</h1><p class="lead">页面不存在，或者已经搬走。<br><span lang="en">This page does not exist or has moved.</span></p><div class="go"><a class="btn main" href="/Cage-Lite/">回到首页</a><a class="btn" href="/Cage-Lite/en/" lang="en">Home in English</a></div></div></main>
+</body>
+</html>
+`)
+console.log(out.length, 'pages')

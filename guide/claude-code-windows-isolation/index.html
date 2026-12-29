@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在 Windows 上隔离运行 Claude Code：原生、WSL 2、Docker 和虚拟机怎么选</title>
+<meta name="description" content="Claude Code 在 Windows 上可以原生安装，也可以放进 WSL 2、Docker 开发容器或虚拟机。这篇对比它们各能挡住什么、挡不住什么，以及分别适合谁。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<link rel="alternate" hreflang="x-default" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="在 Windows 上隔离运行 Claude Code：原生、WSL 2、Docker 和虚拟机怎么选">
+<meta property="og:description" content="Claude Code 在 Windows 上可以原生安装，也可以放进 WSL 2、Docker 开发容器或虚拟机。这篇对比它们各能挡住什么、挡不住什么，以及分别适合谁。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"在 Windows 上隔离运行 Claude Code：原生、WSL 2、Docker 和虚拟机怎么选","description":"Claude Code 在 Windows 上可以原生安装，也可以放进 WSL 2、Docker 开发容器或虚拟机。这篇对比它们各能挡住什么、挡不住什么，以及分别适合谁。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"几种隔离方案对比","item":"https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/guide/claude-code-windows-isolation/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>在 Windows 上隔离运行 Claude Code：原生、WSL 2、Docker 和虚拟机怎么选</h1><p>Claude Code 会在你的电脑上执行命令、安装软件、修改文件。默认情况下，这些命令能改动你自己能改的任何文件，也能连接你能连的任何服务器（见<a href="https://code.claude.com/docs/en/sandboxing">官方文档</a>）。想放心一点，就得给它划一个范围。</p>
+<p>在 Windows 上，常见的做法有四种。</p>
+<h2>先看结论</h2>
+<ul>
+<li><strong>只想先用起来，每条命令自己看着批准</strong>：原生安装就够了。</li>
+<li><strong>平时就用 Linux 工具链，只在终端里用 Claude Code</strong>：WSL 2，并打开 Claude Code 自带的沙箱。</li>
+<li><strong>团队要统一的开发环境，项目已经用 Docker</strong>：开发容器（dev container）。</li>
+<li><strong>还要用 Claude Desktop 和浏览器，又不想让它们碰到整台电脑</strong>：放进一台虚拟机，比如 Cage lite。</li>
+</ul>
+<h2>对比</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>原生 Windows</th>
+<th>WSL 2 + 沙箱</th>
+<th>Docker 开发容器</th>
+<th>Cage lite（虚拟机）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认能看到的文件</td>
+<td>你能看到的都能看到</td>
+<td>命令能读大部分文件，包括挂载在 <code>/mnt/c</code> 的 C 盘</td>
+<td>挂载进容器的项目</td>
+<td>默认工作区、你打开的项目、下载暂存目录</td>
+</tr>
+<tr>
+<td>默认能写的文件</td>
+<td>你能改的都能改</td>
+<td>沙箱里的命令受限</td>
+<td>容器内和挂载的项目</td>
+<td>环境内和共享的文件夹</td>
+</tr>
+<tr>
+<td>联网控制</td>
+<td>没有内置限制</td>
+<td>访问未允许的网站前可以询问</td>
+<td>要自己配置防火墙规则</td>
+<td>11 项检查通过才放行，代理断开就关闭</td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td>有 Windows 版，不在隔离里</td>
+<td>不包含</td>
+<td>不包含</td>
+<td>有，在环境里运行</td>
+</tr>
+<tr>
+<td>浏览器</td>
+<td>用你自己的浏览器</td>
+<td>用你自己的浏览器</td>
+<td>要自己配置</td>
+<td>环境里自带</td>
+</tr>
+<tr>
+<td>需要的准备</td>
+<td>几乎没有</td>
+<td>启用 WSL 2，安装两个软件包</td>
+<td>Docker 和配置文件</td>
+<td>安装包，加上你自己的代理</td>
+</tr>
+<tr>
+<td>占用</td>
+<td>最小</td>
+<td>小</td>
+<td>中等</td>
+<td>最大：一台完整的虚拟机</td>
+</tr>
+</tbody></table></div>
+<h2>原生安装</h2>
+<p>最省事：在 PowerShell 里运行官方的安装命令就行。官方文档写明，原生 Windows <a href="https://code.claude.com/docs/en/setup#set-up-on-windows">不支持命令沙箱</a>，所以主要靠逐条批准命令来把关。</p>
+<p>适合改动不大、你会认真看每条命令的情况。</p>
+<h2>WSL 2 加自带沙箱</h2>
+<p>Claude Code 自带的 Bash 沙箱支持 macOS、Linux 和 WSL 2。打开以后，命令能写哪里、能连哪里都有限制。</p>
+<p>要留意两点：</p>
+<ul>
+<li>默认情况下，沙箱里的命令<strong>仍能读取大部分文件</strong>，包括不少凭据，需要自己设置禁止读取的路径。</li>
+<li>沙箱管的是 Shell 命令；Claude 用内置工具读写文件时，靠的是权限设置。</li>
+</ul>
+<h2>Docker 开发容器</h2>
+<p>Claude Code 装在容器里，命令也在容器里执行，项目文件夹挂载进去。环境写在配置文件里，团队每个人都一样。</p>
+<p>官方文档也提醒，跳过权限确认时，容器里的凭据仍可能被恶意项目带走，所以只应该用在信任的仓库上。</p>
+<h2>虚拟机：Cage lite 的做法</h2>
+<p><a href="../../">Cage lite</a> 在 Windows 上运行一台 Debian 虚拟机，Claude Code、Claude Desktop 和浏览器都在里面，画面直接显示在 Windows 窗口里。你不用自己装系统、配网络，也不需要 WSL 或 Docker。</p>
+<p>它多挡住的是两件事：</p>
+<ul>
+<li><strong>文件</strong>：没有打开的文件夹，环境里根本不存在。</li>
+<li><strong>网络</strong>：限制在虚拟机外面执行，环境里的程序就算有 <code>sudo</code> 也关不掉。</li>
+</ul>
+<p>代价也要说清楚：</p>
+<ul>
+<li>占用的内存和硬盘比前三种多，环境的虚拟磁盘初始上限是 24 GiB。</li>
+<li>必须有自己的代理，没有代理就不能联网。</li>
+<li>所有项目共用一个环境，项目之间没有隔离。</li>
+<li>目前只有 Windows 版，由社区维护，不是 Anthropic 的产品。</li>
+</ul>
+<h2>不管选哪种，都建议做的事</h2>
+<ol>
+<li><strong>项目用 Git 管理，常提交。</strong> 共享进去的都是原文件，删了就是真删了，Git 是最省事的后悔药。</li>
+<li><strong>不要把整个用户文件夹或磁盘根目录交给它。</strong> 只打开正在做的项目。</li>
+<li><strong>生产环境的密钥不要放在项目文件夹里。</strong> 只要 Claude 能读到项目，就能读到它。</li>
+<li><strong>来路不明的仓库先看一眼再跑。</strong> 隔离能缩小损失范围，不能让恶意代码变安全。</li>
+</ol>
+<p>想试试虚拟机的做法，从<a href="../install/">安装教程</a>开始。</p>
+</article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/" aria-current="page">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

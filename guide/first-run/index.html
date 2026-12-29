@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首次启动：导入 Clash/Mihomo 订阅，装好 Claude Code 环境</title>
+<meta name="description" content="第一次打开 Cage lite 的四步：创建本地账户、选存储位置、导入代理订阅或节点、安装 Debian 环境。安装失败怎么接着装也在这里。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/first-run/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="首次启动：导入 Clash/Mihomo 订阅，装好 Claude Code 环境">
+<meta property="og:description" content="第一次打开 Cage lite 的四步：创建本地账户、选存储位置、导入代理订阅或节点、安装 Debian 环境。安装失败怎么接着装也在这里。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/first-run/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"首次启动：导入 Clash/Mihomo 订阅，装好 Claude Code 环境","description":"第一次打开 Cage lite 的四步：创建本地账户、选存储位置、导入代理订阅或节点、安装 Debian 环境。安装失败怎么接着装也在这里。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/first-run/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"首次启动与代理","item":"https://gege-tlph.github.io/Cage-Lite/guide/first-run/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>首次启动：导入 Clash/Mihomo 订阅，装好 Claude Code 环境</h1><p>第一次打开 Cage lite 是一个引导式向导：先建本地账户，再三步完成“系统与存储 → 网络代理 → 安装与检查”，最后进入工作台。下面的截图是 0.3.4 的深色界面（0.3.4 起）。</p>
+<h2>1. 创建本地账户</h2>
+<p>选“从 Cage 配置”，填用户名，设置并确认密码（至少 8 个字符），点“创建本地账户”。账户只存在这台电脑上，用来保护账号和代理等配置。恢复密钥进入工作台后在“设置 › 账户”里生成，请保存好。</p>
+<p><img src="../../assets/guide/first-run-1-account-zh.webp" width="1400" height="886" alt="创建本地账户" loading="lazy"></p>
+<h2>2. 系统与存储</h2>
+<p>选环境的存储目录，默认是一个独立文件夹，可以改到空间更大的磁盘（选一个空的专用文件夹，要求本地 NTFS 磁盘）。这一步也可以点“只连接 SSH 主机”，不装本地环境，只用 Cage lite 连接远程主机。</p>
+<p><img src="../../assets/guide/first-run-2-storage-zh.webp" width="1400" height="886" alt="系统与存储" loading="lazy"></p>
+<p>点“下一步：配置代理”。</p>
+<h2>3. 网络代理</h2>
+<p>先配好代理，环境里的所有流量才有出口。顶部卡片显示当前出口、核心状态和端口，下面的页签：</p>
+<ul>
+<li><strong>订阅</strong>：添加、更新、删除订阅来源。</li>
+<li><strong>节点</strong>：看节点列表、测速，在“单节点”和“链式代理”之间选择，设定最终出口。</li>
+<li><strong>连接 / 诊断</strong>：查看实时连接和代理自检。</li>
+</ul>
+<p><img src="../../assets/guide/first-run-3-proxy-zh.webp" width="1400" height="886" alt="网络代理" loading="lazy"></p>
+<p>点“添加订阅”，选一种方式：</p>
+<ul>
+<li><strong>订阅链接</strong>：填来源名称和 HTTPS 订阅地址，选自动更新间隔。第一次还没有可用节点时，勾选“通过主机网络下载这份订阅”。</li>
+<li><strong>节点配置</strong>：选 Clash/Mihomo 配置文件，或粘贴节点分享链接（每行一个），也支持 Shadowrocket 的 <code>socks://</code> 链接和 Quantumult X 的 VLESS WebSocket 节点。</li>
+<li><strong>手动节点</strong>：自己填 HTTP 或 SOCKS5 节点的服务器、端口、用户名和密码。</li>
+</ul>
+<p><img src="../../assets/guide/first-run-4-subscription-zh.webp" width="1400" height="886" alt="添加订阅" loading="lazy"></p>
+<p>点“导入并验证”，到“节点”里选最终出口，点“应用代理”，再点“下一步：安装”。</p>
+<p>住宅代理在国内直接连不上时，在“节点”页切到“链式代理”：选一个国内能连的中转节点，再把住宅代理选为最终出口。</p>
+<p>Cage lite 自带代理核心（Mihomo），用独立端口和配置，不设置系统代理，不开 TUN，也不改变你本机 Clash 的选择。</p>
+<h2>4. 安装与检查</h2>
+<p>自动下载并安装 Debian 13 系统镜像、系统软件、开发工具和环境服务，进度条按这四段走，显示已下载大小和速度。第一次需要几分钟到十几分钟；用完整包安装的不再下载。随时可以点“停止安装”。</p>
+<p><img src="../../assets/guide/first-run-5-installing-zh.webp" width="1400" height="886" alt="安装进度" loading="lazy"></p>
+<p>中途失败（比如代理断开）时，卡片会写出是哪一步、为什么，并说明哪些东西保留了。已下载的文件和虚拟磁盘都会保留，修好代理后点“继续安装”接着来，不会从头下载。需要改代理，点“网络代理”回到上一步。</p>
+<p><img src="../../assets/guide/first-run-6-failed-zh.webp" width="1400" height="886" alt="安装失败" loading="lazy"></p>
+<p>全部完成后显示“环境已就绪”，点“进入工作台”。</p>
+<p><img src="../../assets/guide/first-run-7-ready-zh.webp" width="1400" height="886" alt="环境就绪" loading="lazy"></p>
+<h2>5. 外网闸门</h2>
+<p>环境启动后，外网先关着，Cage lite 做一轮网络与隔离检查（共 11 项）。全部通过，状态栏显示带对钩的盾牌，外网才放行。检查没过就保持关闭，原因会写出来，见<a href="../network/">网络与外网闸门</a>。</p>
+<p>以后启动都复用这个环境，不需要再走向导。出错时看哪个日志，见<a href="../faq/">常见问题</a>。</p>
+<p>下一步：<a href="../projects/">项目与终端</a></p>
+<p class="next"><a href="../projects/">下一篇：项目与终端</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/" aria-current="page">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

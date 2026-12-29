@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cage lite 的设置、更新、备份和卸载</title>
+<meta name="description" content="设置页里都有什么，怎么更新 Cage lite 和环境组件，怎么把环境迁移到别的磁盘，怎么干净卸载。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/settings/">
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Cage lite 的设置、更新、备份和卸载">
+<meta property="og:description" content="设置页里都有什么，怎么更新 Cage lite 和环境组件，怎么把环境迁移到别的磁盘，怎么干净卸载。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/settings/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cage lite 的设置、更新、备份和卸载","description":"设置页里都有什么，怎么更新 Cage lite 和环境组件，怎么把环境迁移到别的磁盘，怎么干净卸载。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/settings/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"设置、更新与卸载","item":"https://gege-tlph.github.io/Cage-Lite/guide/settings/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>Cage lite 的设置、更新、备份和卸载</h1><h2>设置里有什么</h2>
+<p>左下角点用户名打开菜单，里面有账户、密码保险箱、已归档会话，外观（浅色、深色、跟随系统）和语言（中文、EN）可以直接切，再往下是“设置”（<code>Ctrl+,</code>）、关于、锁定和退出：</p>
+<p><img src="../../assets/guide/user-menu-zh.webp" width="1400" height="887" alt="用户菜单" loading="lazy"></p>
+<p>设置页分这些：</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>账户</td>
+<td>登录与解锁、删除账户</td>
+</tr>
+<tr>
+<td>密码保险箱</td>
+<td>浏览器里保存的网站密码</td>
+</tr>
+<tr>
+<td>已归档会话</td>
+<td>归档的 Claude 会话</td>
+</tr>
+<tr>
+<td>通用</td>
+<td>界面语言、时间格式、Claude 终端启动命令、优先流畅、GPU 加速、项目文件缓存、键盘习惯和工作台快捷键</td>
+</tr>
+<tr>
+<td>外观</td>
+<td>主题（浅色、深色、跟随系统）、浅色和深色配色、自定义主题、字体、“节日主题”开关（平安夜、圣诞、跨年、元旦、除夕和初一会换成节日配色和首页场景，关掉后一切照旧）</td>
+</tr>
+<tr>
+<td>通知</td>
+<td>系统通知（仅未聚焦时或始终）</td>
+</tr>
+<tr>
+<td>远程连接</td>
+<td>手机端的远程连接</td>
+</tr>
+<tr>
+<td>网络与代理</td>
+<td>外部导入、订阅、节点、连接、诊断；单节点或链式代理、局域网直连、UDP、加密 DNS</td>
+</tr>
+<tr>
+<td>时区与语言</td>
+<td>跟随出口或手动</td>
+</tr>
+<tr>
+<td>环境与恢复</td>
+<td>资源（CPU、内存、硬盘上限和实时用量）、清理、换机、恢复</td>
+</tr>
+<tr>
+<td>关于</td>
+<td>版本、检查更新、环境组件、日志等级、诊断包</td>
+</tr>
+</tbody></table></div>
+<p>界面语言可选简体中文和英文。</p>
+<h3>通用</h3>
+<p><img src="../../assets/guide/settings-general-zh.webp" width="1400" height="887" alt="设置 › 通用" loading="lazy"></p>
+<h3>外观</h3>
+<p><img src="../../assets/guide/settings-appearance-zh.webp" width="1400" height="887" alt="设置 › 外观" loading="lazy"></p>
+<h3>网络与代理</h3>
+<p><img src="../../assets/guide/settings-network-zh.webp" width="1400" height="887" alt="设置 › 网络与代理" loading="lazy"></p>
+<h3>时区与语言</h3>
+<p><img src="../../assets/guide/settings-timezone-zh.webp" width="1400" height="887" alt="设置 › 时区与语言" loading="lazy"></p>
+<h3>环境与恢复</h3>
+<p><img src="../../assets/guide/settings-env-zh.webp" width="1400" height="887" alt="设置 › 环境与恢复" loading="lazy"></p>
+<h3>关于</h3>
+<p><img src="../../assets/guide/settings-about-zh.webp" width="1400" height="887" alt="设置 › 关于" loading="lazy"></p>
+<p><em>图为 0.3.4 测试版，版本号一行已打码。</em></p>
+<h2>锁定</h2>
+<p>左下角头像菜单的“锁定”会隐藏工作台并要求重新输入密码，正在运行的终端和环境任务继续运行。要结束它们，在状态栏用“停止环境”。</p>
+<h2>更新</h2>
+<ul>
+<li>应用更新：“设置 › 关于”检查并下载，先下补丁，比完整安装包小得多；补丁不能用时下完整安装包。安装前要停止环境并重启 Cage lite。收进托盘时也会检查。更新只从本仓库的 Releases 获取，也可以手动下载安装包覆盖安装。</li>
+<li>更新或安装途中断电、关机：双击图标，窗口写“正在恢复上次中断的更新”，新版齐全就做完收尾，否则退回原来的版本；配置、项目和环境磁盘不动（0.3.5 起）。</li>
+<li>环境组件：升级应用后，第一次启动环境会自动套用。“设置 › 关于”的“环境组件”仍显示“需要更新”时，点“更新环境组件”。</li>
+<li>命令行：<code>cage update --check</code>，<code>cage version</code>。</li>
+</ul>
+<h2>备份与迁移</h2>
+<ul>
+<li>项目文件在 Windows 上的原文件夹里，按平时的方式备份。</li>
+<li>环境数据在 <code>%USERPROFILE%\.claude-cage</code>。要换盘，在“设置 › 环境与恢复 › 资源 › 本机环境存储”里迁移：先保存工作，选一个空文件夹，确认迁移，Cage lite 会停止环境并复制。</li>
+</ul>
+<h2>卸载</h2>
+<p>先停止环境并退出，在 Windows“设置 › 应用”里卸载。卸载保留用户数据（<code>%USERPROFILE%\.claude-cage</code>），要彻底清理就自己删掉这个文件夹。</p>
+<p>下一步：<a href="../faq/">常见问题</a></p>
+<p class="next"><a href="../faq/">下一篇：常见问题</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/" aria-current="page">设置、更新与卸载</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>
