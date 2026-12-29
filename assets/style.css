@@ -26,6 +26,7 @@ code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.88em;overflow-wra
 nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-bottom:clamp(36px,6vw,76px)}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px}
 nav a:hover{text-decoration:underline}
+nav .lang{width:44px;justify-content:center;margin-right:-10px;border-radius:6px}nav .lang:hover{background:rgb(32 32 31/.12)}
 nav .brand{gap:10px;font-size:20px;font-weight:800;margin-right:auto}
 .kind{font-weight:600;margin-bottom:14px}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.go+.note{margin-top:12px}
@@ -127,5 +128,5 @@ footer p{max-width:60em}footer p+p{margin-top:8px}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
 @keyframes caret{50%{opacity:0}}
 @media(max-width:860px){.row,.row.flip,.two{grid-template-columns:minmax(0,1fr)}.row.flip>:first-child{order:1}.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.win{border-width:8px 8px 0;width:calc(100% - 16px)}}
-@media(max-width:560px){body{font-size:17px}.list,.facts{grid-template-columns:minmax(0,1fr)}.list{gap:28px}.btn{width:100%;justify-content:center}nav .brand{width:100%}.track{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.track .lane{grid-column:1/-1;grid-row:2;margin-top:50px}.tracks{margin-top:32px;gap:28px}.rooms>div{min-height:350px;padding:12px}.shelf{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}.card{height:200px;margin-top:-100px}.card b{font-size:17px}.card .crab{margin-top:28px;width:60%}.fan{height:260px}.card>p{font-size:12px;padding:0 7px}.card p i{width:7px;height:7px}.guest{width:92px;margin-left:-46px}.folder svg{width:48px}.folder{font-size:14px}}
+@media(max-width:560px){body{font-size:17px}.list,.facts{grid-template-columns:minmax(0,1fr)}.list{gap:28px}.btn{width:100%;justify-content:center}nav{column-gap:18px}nav a{order:2}nav .brand{order:0;flex:1 0 calc(100% - 80px)}nav .lang{order:1}.track{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.track .lane{grid-column:1/-1;grid-row:2;margin-top:50px}.tracks{margin-top:32px;gap:28px}.rooms>div{min-height:350px;padding:12px}.shelf{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}.card{height:200px;margin-top:-100px}.card b{font-size:17px}.card .crab{margin-top:28px;width:60%}.fan{height:260px}.card>p{font-size:12px;padding:0 7px}.card p i{width:7px;height:7px}.guest{width:92px;margin-left:-46px}.folder svg{width:48px}.folder{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars{display:none}*{animation:none!important;transition:none!important}}

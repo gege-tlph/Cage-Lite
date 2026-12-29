@@ -136,7 +136,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 <body>
 <div class="bars" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
 <header class="band hero"><div class="in">
-<nav><a class="brand" href="./"><img src="${a}icon.png" alt="" width="44" height="44">Cage lite</a>${t.nav.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}<a href="${t.other}" lang="${t.otherLang}">${t.otherName}</a></nav>
+<nav><a class="brand" href="./"><img src="${a}icon.png" alt="" width="44" height="44">Cage lite</a>${t.nav.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}<a class="lang" href="${t.other}" hreflang="${t.otherLang}" lang="${t.otherLang}" title="${t.otherName}" aria-label="${t.otherName}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav>
 <p class="kind">${t.kind}</p>
 <h1>${t.h1.join('<br>')}</h1>
 <p class="lead">${t.lead}</p>
