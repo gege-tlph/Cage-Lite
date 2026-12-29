@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cage lite: run Claude Code and Claude Desktop isolated on Windows</title>
 <meta name="description" content="Cage lite is free, open-source Windows software that runs Claude Code, Claude Desktop and a browser inside an isolated Debian virtual machine and shares only the folders you open. No WSL or Docker needed.">
-<link rel="canonical" href="https://gege-tlph.github.io/cage-lite/en/">
-<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/cage-lite/">
-<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/cage-lite/en/">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cage lite: run Claude Code and Claude Desktop isolated on Windows">
 <meta property="og:description" content="Claude Code, Claude Desktop and the browser live in an isolated virtual machine that sees only the folders you open.">
-<meta property="og:url" content="https://gege-tlph.github.io/cage-lite/en/">
-<meta property="og:image" content="https://gege-tlph.github.io/cage-lite/assets/workbench-en.png">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/en/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/workbench-en.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cage lite","operatingSystem":"Windows 10 22H2, Windows 11","applicationCategory":"DeveloperApplication","url":"https://gege-tlph.github.io/cage-lite/en/","downloadUrl":"https://github.com/gege-tlph/Claude-Cage/releases/latest","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cage lite","operatingSystem":"Windows 10 22H2, Windows 11","applicationCategory":"DeveloperApplication","url":"https://gege-tlph.github.io/Cage-Lite/en/","downloadUrl":"https://github.com/gege-tlph/Claude-Cage/releases/latest","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 </head>
 <body>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="band hero"><div class="in">
 <nav>
 <a class="brand" href="./"><img src="../assets/icon.png" alt="" width="44" height="44">Cage lite</a>
@@ -31,14 +32,14 @@
 <div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">Download for Windows</a><a class="btn" href="https://github.com/gege-tlph/Claude-Cage">View the source</a></div>
 <p class="note">Windows 10 22H2 or Windows 11, x64 <span data-size="windows-amd64-setup.exe"></span></p>
 <div class="shot">
-<svg class="pet" viewBox="116 274 694 335" aria-hidden="true"><path fill="#fffdf8" d="M190 274h547v167h73v94h-73v74H190v-74h-74v-94h74z"/><path fill="#20201f" d="M338 345h51v95h-51zM537 345h51v95h-51z"/></svg>
-<img src="../assets/workbench-en.png" alt="The Cage lite workbench: browser, Claude Desktop, accounts, plugins and projects on the left, a terminal inside the environment on the right">
+<div class="perch" aria-hidden="true"><svg class="pet" viewBox="116 274 694 335"><g class="hop" fill="#fffdf8"><path d="M190 274h547v700H190z"/><path class="claw" d="M116 441h76v94h-76z"/><path class="claw" d="M735 441h75v94h-75z"/><g class="look"><path class="eyes" fill="#20201f" d="M338 345h51v95h-51zM537 345h51v95h-51z"/></g></g></svg></div>
+<div class="win"><img src="../assets/workbench-en.png" alt="The Cage lite workbench: browser, Claude Desktop, accounts, plugins and projects on the left, a terminal inside the environment on the right"></div>
 </div>
 </div></header>
 
 <main>
 <section class="band night"><div class="in">
-<div class="row"><div><h2>Internet access opens after the checks pass</h2><p>When the environment starts or changes node, Cage lite runs 11 checks, including outbound traffic, DNS, IPv6 and shared folders. Access opens only when all of them pass. If the proxy drops, the environment does not fall back to your computer's direct connection.</p><p>These limits are enforced outside the virtual machine, so programs inside cannot turn them off.</p></div><img src="../assets/network-checks-en.png" loading="lazy" alt="Network and isolation checks: all 11 passed and internet access is open"></div>
+<div class="row"><div><h2>Internet access opens after the checks pass</h2><p>When the environment starts or changes node, Cage lite runs 11 checks, including outbound traffic, DNS, IPv6 and shared folders. Access opens only when all of them pass. If the proxy drops, the environment does not fall back to your computer's direct connection.</p><p>These limits are enforced outside the virtual machine, so programs inside cannot turn them off.</p></div><div class="gate"><img src="../assets/network-checks-en.png" loading="lazy" alt="Network and isolation checks: all 11 passed and internet access is open"></div></div>
 <div class="row flip"><div><h2>Claude Desktop, right in the window</h2><p>The browser and Claude Desktop run in the virtual machine and appear directly in the Cage lite window, accelerated by your graphics card by default.</p><p>Plugins can also bring desktop apps such as Codex and Antigravity.</p></div><img src="../assets/claude-desktop-en.png" loading="lazy" alt="Claude Desktop running in the Cage lite window"></div>
 </div></section>
 
@@ -86,5 +87,6 @@
 <p>Released under the MIT license. Bundled components keep their own licenses.</p>
 </div></footer>
 <script src="../assets/latest.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

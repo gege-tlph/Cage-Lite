@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gege-tlph.github.io/cage-lite/sitemap.xml
+Sitemap: https://gege-tlph.github.io/Cage-Lite/sitemap.xml
