@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://gege-tlph.github.io/Cage-Lite/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
-  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/</loc><lastmod>2027-01-02</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/</loc><lastmod>2027-01-02</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/"/></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/install/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/first-run/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/projects/</loc><lastmod>2026-12-29</lastmod></url>
@@ -10,10 +10,12 @@
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/network/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/plugins/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/settings/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/</loc><lastmod>2027-01-02</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/publisher-certificate/"/></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/faq/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/"/></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/"/></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/en/guide/publisher-certificate/</loc><lastmod>2027-01-02</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/publisher-certificate/"/></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/cage-lite-vs-claude-cage/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/cage-lite-vs-claude-cage/"/></url>
   <url><loc>https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/claude-code-windows-isolation/"/><xhtml:link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/claude-code-windows-isolation/"/></url>
-  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gege-tlph.github.io/Cage-Lite/guide/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

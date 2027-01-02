@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- Written by build.mjs from content/zh: change the text there. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>核对 Cage lite 的发布者证书指纹</title>
+<meta name="description" content="Cage lite Windows 安装包的签名证书指纹，怎么和 Windows 弹窗里的核对，信任后有什么用，以后怎么移除。">
+<link rel="canonical" href="https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/">
+<link rel="alternate" hreflang="zh-CN" href="https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/">
+<link rel="alternate" hreflang="en" href="https://gege-tlph.github.io/Cage-Lite/en/guide/publisher-certificate/">
+<link rel="alternate" hreflang="x-default" href="https://gege-tlph.github.io/Cage-Lite/en/guide/publisher-certificate/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Cage lite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="核对 Cage lite 的发布者证书指纹">
+<meta property="og:description" content="Cage lite Windows 安装包的签名证书指纹，怎么和 Windows 弹窗里的核对，信任后有什么用，以后怎么移除。">
+<meta property="og:url" content="https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/">
+<meta property="og:image" content="https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"核对 Cage lite 的发布者证书指纹","description":"Cage lite Windows 安装包的签名证书指纹，怎么和 Windows 弹窗里的核对，信任后有什么用，以后怎么移除。","inLanguage":"zh-CN","url":"https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/","image":"https://gege-tlph.github.io/Cage-Lite/assets/card-zh.png","author":{"@type":"Organization","name":"Cage lite","url":"https://gege-tlph.github.io/Cage-Lite/"},"dateModified":"2027-01-02"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gege-tlph.github.io/Cage-Lite/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://gege-tlph.github.io/Cage-Lite/guide/"},{"@type":"ListItem","position":3,"name":"发布者证书","item":"https://gege-tlph.github.io/Cage-Lite/guide/publisher-certificate/"}]}]}
+</script>
+</head>
+<body class="doc">
+<header class="band slim"><div class="in"><nav><a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="44" height="44">Cage lite</a><a href="../../guide/">教程</a><a href="../../#install">下载</a><a href="https://github.com/gege-tlph/Claude-Cage">源码</a><a class="lang" href="../../en/guide/publisher-certificate/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></a></nav></div></header>
+<main class="band"><div class="in"><div class="docs"><article><h1>核对 Cage lite 的发布者证书指纹</h1><p>Cage lite 的 Windows 安装包和程序用下面这张自签名证书签名。安装的最后一步会请你信任它，Windows 会弹窗显示指纹，两边一致再选“是”。</p>
+<h2>指纹</h2>
+<p><strong>SHA-1</strong>，Windows 弹窗里显示的就是它：</p>
+<pre><code>C907D4C6 B1C3806D 5BF839C2 32977ACD 79A8C1D5
+</code></pre>
+<p><strong>SHA-256</strong>：</p>
+<pre><code>E3B565FF C4CF62B8 0D560A79 5B7E3686 D84D6812 6724CFEA 4B3660BD 4E293E40
+</code></pre>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>颁发给</td>
+<td>Cage lite</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>仅用于代码签名</td>
+</tr>
+<tr>
+<td>到期</td>
+<td>2031 年 11 月 24 日</td>
+</tr>
+<tr>
+<td>证书文件</td>
+<td><a href="https://github.com/gege-tlph/Claude-Cage/releases">Releases</a> 里的 <code>cage-lite-signing.cer</code></td>
+</tr>
+</tbody></table></div>
+<h2>指纹不一致</h2>
+<p>选“否”，删掉这个安装包，再从 <a href="https://github.com/gege-tlph/Claude-Cage/releases">Releases</a> 重新下载。</p>
+<h2>信任后有什么变化</h2>
+<ul>
+<li>当前 Windows 用户会信任用这张证书签名的程序，其他用户不受影响。</li>
+<li>应用内更新可以自动安装。不信任也能使用 Cage lite，但更新只会提醒，要自己下载安装包。</li>
+</ul>
+<h2>移除</h2>
+<p>卸载 Cage lite 不会移除证书。不再使用时，打开 <code>certmgr.msc</code>，在“受信任的根证书颁发机构 → 证书”里删除“Cage lite”，或在 PowerShell 运行：</p>
+<pre><code class="language-powershell">Remove-Item Cert:\CurrentUser\Root\C907D4C6B1C3806D5BF839C232977ACD79A8C1D5
+</code></pre>
+<p class="next"><a href="../faq/">下一篇：常见问题</a></p></article><nav class="side" aria-label="使用教程"><a href="../">使用教程</a><ol><li><a href="../install/">安装</a></li><li><a href="../first-run/">首次启动与代理</a></li><li><a href="../projects/">项目与终端</a></li><li><a href="../accounts/">Claude 账号</a></li><li><a href="../browser-desktop/">浏览器与 Claude Desktop</a></li><li><a href="../network/">网络与外网闸门</a></li><li><a href="../plugins/">插件</a></li><li><a href="../settings/">设置、更新与卸载</a></li><li><a href="../publisher-certificate/" aria-current="page">发布者证书</a></li><li><a href="../faq/">常见问题</a></li><li><a href="../cage-lite-vs-claude-cage/">和 Claude Cage 的区别</a></li><li><a href="../claude-code-windows-isolation/">几种隔离方案对比</a></li></ol></nav></div></div></main>
+<aside class="band end small"><div class="in"><svg class="crab host" viewBox="42 83 172 105" aria-hidden="true"><g class="hop" fill="#fffdf8"><path class="foot" d="M70 160h13v28H70zM145 160h13v28h-13z"/><path class="foot two" d="M97 160h13v28H97zM173 160h13v28h-13z"/><path d="M60 83h136v85H60z"/><path class="claw" d="M42 125h19v22H42z"/><path class="claw" d="M195 125h19v22h-19z"/><g class="look"><path class="eyes" fill="#20201f" d="M97 101h13v24H97zM145 101h13v24h-13z"/></g></g></svg><h2>让 Claude 住进自己的房间。</h2><div class="go"><a class="btn main" data-asset="windows-amd64-setup.exe" href="https://github.com/gege-tlph/Claude-Cage/releases/latest">免费下载 Cage lite</a></div></div></aside>
+<footer><div class="in"><div class="links"><a href="https://github.com/gege-tlph/Claude-Cage/releases">全部版本</a><a href="https://github.com/gege-tlph/Claude-Cage/issues">反馈问题</a><a href="../../guide/">使用教程</a><a href="../../guide/cage-lite-vs-claude-cage/">和 Claude Cage 的区别</a><a href="https://github.com/gege-tlph/Claude-Cage">源代码</a></div><p>Cage lite 是独立社区项目，与 Anthropic 无隶属关系。Claude 是 Anthropic 的商标。</p><p>以 MIT 许可发布，随附组件保留各自的许可。</p></div></footer>
+<script src="../../assets/latest.js" defer></script>
+</body>
+</html>

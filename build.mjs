@@ -201,7 +201,7 @@ ${head({ ...t, key, a, alternates: { 'zh-CN': site, en: site + 'en/' }, data: [
 
 // Guides
 const images = JSON.parse(readFileSync(new URL('content/images.json', import.meta.url)))
-const order = ['install', 'first-run', 'projects', 'accounts', 'browser-desktop', 'network', 'plugins', 'settings', 'faq', 'cage-lite-vs-claude-cage', 'claude-code-windows-isolation']
+const order = ['install', 'first-run', 'projects', 'accounts', 'browser-desktop', 'network', 'plugins', 'settings', 'publisher-certificate', 'faq', 'cage-lite-vs-claude-cage', 'claude-code-windows-isolation']
 const words = {
   zh: { home: '首页', guides: '使用教程', next: '下一篇', get: '免费下载 Cage lite', pitch: '让 Claude 住进自己的房间。', all: '从安装到第一个项目，按顺序看就行。', listTitle: 'Cage lite 使用教程：在 Windows 上隔离运行 Claude Code', listText: 'Cage lite 中文教程：安装、首次启动、代理、项目与终端、Claude 账号、Claude Desktop、插件、更新和常见问题。' },
   en: { home: 'Home', guides: 'Guides', next: 'Next', get: 'Download Cage lite free', pitch: 'Give Claude a room of its own.' },
